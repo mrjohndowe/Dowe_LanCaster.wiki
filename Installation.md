@@ -8,7 +8,7 @@
 - For source builds: the .NET 8 SDK
 - Roku developer mode for sideloading the receiver channel
 
-FFmpeg, ffprobe, and yt-dlp are required for transcoded and link-based workflows. The release build includes these tools; a source checkout can install them with the included setup script.
+FFmpeg, ffprobe, and yt-dlp are required for transcoded and link-based workflows. Source builds also restore NAudio 2.3.0 for system-audio capture and System.Speech 10.0.11 for voice control from NuGet.
 
 ## Install from a release package
 
@@ -18,6 +18,8 @@ FFmpeg, ffprobe, and yt-dlp are required for transcoded and link-based workflows
 4. Run `DoweLanCaster.exe`.
 5. Allow the application through Windows Firewall when prompted, limited to private networks.
 6. Select **Scan for Roku Devices**, choose the Roku, and test the **Remote** tab.
+
+The repository also contains an Inno Setup definition for a conventional 64-bit Windows installer. The portable ZIP remains available.
 
 ## Install from source
 
@@ -50,6 +52,7 @@ The output is placed in `dist`:
 - The Dowe LanCaster Roku receiver has been sideloaded.
 - FFmpeg is detected in the **Diagnostics** tab.
 - yt-dlp is detected if you plan to use webpage URLs in Link Cast.
+- A Windows speech recognizer and working default microphone are available if you plan to use Voice Control.
 
 Next: [Roku Setup](Roku-Setup) and the [Casting Guide](Casting-Guide).
 

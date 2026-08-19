@@ -8,6 +8,7 @@
 - FFmpeg and ffprobe
 - yt-dlp for Link Cast webpage extraction
 - A Roku with developer mode enabled for end-to-end receiver testing
+- An installed Windows speech recognizer and microphone for voice-control testing
 
 ## Repository layout
 
@@ -43,6 +44,8 @@ The script creates `dist\DoweLanCaster-Roku.zip` while preserving the Roku `sour
 
 - Discovery: automatic scan and manual IP connection.
 - Remote: navigation, playback keys, text entry, installed-app listing, and app launch.
+- Voice: start/stop recognition, aliases, missing recognizer/microphone, and command delivery.
+- Themes: switching, control coverage, persistence, and remote-panel appearance.
 - File Cast: a known Roku-compatible local MP4.
 - Live Cast: desktop/monitor/window, both silent and with system audio.
 - Link Cast: a direct URL and a public webpage URL.
@@ -53,7 +56,7 @@ The script creates `dist\DoweLanCaster-Roku.zip` while preserving the Roku `sour
 
 ## Continuous integration
 
-The GitHub Actions workflow runs on Windows for pushes to `main`/`master`, pull requests, and manual dispatch. It installs .NET 8, prepares dependencies, builds the release, and uploads Windows and Roku artifacts.
+The GitHub Actions workflow runs on Windows for pushes to `main`/`master`, pull requests, and manual dispatch. It installs .NET 8, prepares dependencies, builds the portable release, and uploads Windows and Roku artifacts. The project and Roku manifest are version 0.8.0.
 
 ## Licensing
 

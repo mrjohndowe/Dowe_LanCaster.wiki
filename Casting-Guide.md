@@ -53,5 +53,7 @@ The file server listens on port 8765. Because this workflow serves the selected 
 
 ## Remote
 
-The Remote tab sends ECP commands to the selected Roku. It provides navigation and playback keys, literal text entry, a list of installed apps, and app launching. Remote operations use TCP port 8060 and do not require a media stream.
+The redesigned Remote tab resembles a physical Roku remote. It provides Back, Home, Replay, a circular directional pad with OK, playback and volume controls, larger literal-text entry, installed-app listing, and app launching. Remote operations use TCP port 8060 and do not require a media stream.
+
+The **Start Voice Control** button enables supported spoken remote commands through Windows speech recognition. See [Remote, Voice Control, and Themes](Remote-Voice-Control-and-Themes) for the full command list.
 

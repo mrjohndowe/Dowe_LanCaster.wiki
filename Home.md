@@ -2,7 +2,7 @@
 
 Dowe LanCaster is a Windows-to-Roku application for casting media and controlling a Roku over a local network. It can stream local files, folders and playlists, public non-DRM web media, or a live Windows display/window, and it includes a Roku remote and app launcher.
 
-The current application version is **0.7.0**. The Windows client targets **Windows x64 / .NET 8**, and the companion Roku channel is installed through Roku developer mode.
+The current application version is **0.8.0**. The Windows client targets **Windows x64 / .NET 8**, and the companion Roku channel is installed through Roku developer mode.
 
 ## Start here
 
@@ -20,7 +20,18 @@ The current application version is **0.7.0**. The Windows client targets **Windo
 | Folder Cast | Play a folder of videos as a managed Roku playlist with shuffle, repeat, sorting, and automatic advance. |
 | File Cast | Serve a local media file directly to the Roku. |
 | Remote | Send Roku remote commands, enter text, and launch installed Roku apps. |
+| Voice Control | Use supported spoken Roku commands through Windows speech recognition. |
+| Themes | Switch the complete Windows interface between persistent light and dark themes. |
 | Diagnostics | Show detected dependencies, selected device, network address, encoder information, and recent status. |
+
+## New in v0.8.0
+
+- Redesigned physical-remote-style controls for navigation, playback, volume, and text input.
+- Voice control for navigation, playback, volume, power, and replay through the default Windows microphone.
+- Persistent light and dark application themes.
+- NAudio and System.Speech dependencies restored from NuGet.
+
+See [Remote, Voice Control, and Themes](Remote-Voice-Control-and-Themes) for setup and supported commands.
 
 ## Important limits
 
@@ -31,6 +42,7 @@ Dowe LanCaster does not bypass DRM, subscriptions, paywalls, protected playback,
 - [Installation](Installation)
 - [Roku Setup](Roku-Setup)
 - [Casting Guide](Casting-Guide)
+- [Remote, Voice Control, and Themes](Remote-Voice-Control-and-Themes)
 - [Network and Ports](Network-and-Ports)
 - [Troubleshooting](Troubleshooting)
 - [Architecture](Architecture)

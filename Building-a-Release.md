@@ -1,6 +1,6 @@
 # Building a Release
 
-The release automation builds the Windows x64 application, packages the Roku receiver, includes required media tools, and creates distributable ZIP files.
+The release automation builds Windows x64, packages the Roku receiver, includes required media tools, and creates ZIP files. The repository also contains an Inno Setup definition for an installable Windows package.
 
 ## Local release build
 
@@ -24,6 +24,8 @@ The underlying `scripts\Build-Release.ps1` process:
 - `dist\DoweLanCaster-Windows-x64.zip`: complete Windows distribution.
 - `dist\DoweLanCaster-Roku.zip`: receiver channel for Roku developer-mode sideloading.
 
+An installer build can additionally produce Dowe-LanCaster-vVERSION-Setup.exe. Ensure its version matches the project before publishing.
+
 ## CI artifacts
 
 The `Build Dowe Lan Caster` GitHub Actions workflow produces two artifacts:
@@ -39,9 +41,13 @@ Before publishing a version:
 
 - Update the project `Version`, `AssemblyVersion`, and `FileVersion` together.
 - Update the README release heading and feature summary.
+- Update the Roku manifest version.
+- Ensure the installer version matches the application version.
 - Ensure startup instructions match the current features and version.
 - Run the end-to-end checklist in [Development](Development).
 - Sideload the newly generated Roku ZIP and verify all launch modes.
 - Confirm the Windows package works after extraction on a clean x64 Windows environment.
 - Verify the proprietary license remains in the distributed package as required by the maintainer.
+- Test voice control with the default microphone.
+- Confirm theme selection persists across a restart.
 

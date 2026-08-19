@@ -47,6 +47,20 @@ Run `SETUP-DEPENDENCIES.cmd` from the repository root, or keep the `tools\ffmpeg
 - If using a microphone or other input, confirm FFmpeg lists that DirectShow device.
 - Retry with **No Audio** to determine whether video capture itself is healthy.
 
+## Voice control does not start
+
+- Confirm Windows has an installed speech recognizer.
+- Confirm the default microphone is enabled and permitted for desktop applications.
+- Select a Roku before speaking a command.
+- Use a phrase from [Remote, Voice Control, and Themes](Remote-Voice-Control-and-Themes).
+- Check the voice status and Diagnostics tab for the specific error.
+
+## Dark Mode is not restored
+
+- Toggle **Dark Mode** and close the application normally so settings can be saved.
+- Confirm the application can write its settings file.
+- The physical remote intentionally remains dark in both themes.
+
 ## Build fails because files are in use
 
 Close Dowe LanCaster before rebuilding. From PowerShell, a stuck development instance can be stopped with:

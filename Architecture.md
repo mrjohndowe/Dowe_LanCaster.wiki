@@ -21,7 +21,7 @@ Media source
 
 ## Windows client
 
-The Windows project is `src\DoweLanCaster.Windows` and targets `net8.0-windows`. It uses WPF for the interface, Windows Forms APIs where needed by capture/folder dialogs, ASP.NET Core for embedded media servers, and NAudio for WASAPI loopback system-audio capture.
+The Windows project is `src\DoweLanCaster.Windows` and targets `net8.0-windows`. It uses WPF for the interface, Windows Forms APIs where needed by capture/folder dialogs, ASP.NET Core for embedded media servers, NAudio for WASAPI loopback system-audio capture, and System.Speech for Windows speech recognition.
 
 Important service responsibilities:
 
@@ -33,6 +33,9 @@ Important service responsibilities:
 - `FolderPlaylistService` and `LocalFileHlsTranscoder`: playlist management and per-item HLS conversion on port 8768.
 - `EncoderDetectionService`: detects supported FFmpeg CPU and hardware H.264 encoders.
 - `SettingsService`: persists the last Roku and user preferences.
+- ThemeService: applies persistent light/dark WPF resource brushes through AppSettings.UseDarkMode.
+
+The Remote UI maps buttons and a fixed spoken-command grammar to Roku ECP commands. Literal keyboard text remains separate.
 
 ## Roku receiver
 
