@@ -1,53 +1,65 @@
 # Building a Release
 
-The release automation builds Windows x64, packages the Roku receiver, includes required media tools, and creates ZIP files. The repository also contains an Inno Setup definition for an installable Windows package.
+Dowe LanCaster 0.8.0 has four release-related outputs: the portable Windows ZIP, the Roku receiver ZIP, an Inno Setup installer, and a portable Git checkpoint bundle.
 
-## Local release build
+## Portable Windows and Roku build
 
-Close any running Dowe LanCaster instance, then run:
+Close any running instance, then run:
 
 ```powershell
 .\BUILD-RELEASE.cmd
 ```
 
-The underlying `scripts\Build-Release.ps1` process:
+The underlying release script:
 
-1. Confirms the .NET SDK is installed.
-2. Installs missing FFmpeg and yt-dlp dependencies.
+1. Requires the .NET SDK.
+2. installs FFmpeg and yt-dlp when missing.
 3. Packages the Roku receiver.
-4. Publishes a self-contained Windows x64 .NET 8 build.
-5. Copies FFmpeg, ffprobe, optional ffplay, yt-dlp, the Roku ZIP, and startup instructions into the Windows distribution.
-6. Creates `dist\DoweLanCaster-Windows-x64.zip`.
+4. Publishes a self-contained Windows x64 .NET 8 application.
+5. Copies FFmpeg, ffprobe, optional ffplay, yt-dlp, the Roku ZIP, resources, and startup instructions.
+6. Compresses `dist\DoweLanCaster-Windows-x64.zip`.
 
-## Release artifacts
+Artifacts:
 
-- `dist\DoweLanCaster-Windows-x64.zip`: complete Windows distribution.
-- `dist\DoweLanCaster-Roku.zip`: receiver channel for Roku developer-mode sideloading.
+- `dist\DoweLanCaster-Windows-x64.zip`
+- `dist\DoweLanCaster-Roku.zip`
 
-An installer build can additionally produce Dowe-LanCaster-vVERSION-Setup.exe. Ensure its version matches the project before publishing.
+## Installer
 
-## CI artifacts
+`installer\DoweLanCaster.iss` creates a modern 64-bit Windows installer under `release-assets`. It installs from `release-build`, creates Start-menu integration, offers a desktop shortcut, registers uninstall information, requests administrator privileges, closes the running application when needed, and can launch it after setup.
 
-The `Build Dowe Lan Caster` GitHub Actions workflow produces two artifacts:
+Important: the installer definition currently defaults to 0.7.0. Override or update that value to 0.8.0 before compiling a v0.8.0 installer.
+
+## ClickOnce and project metadata
+
+The ClickOnce profile is configured for release, Windows x64, self-contained deployment, and application version 0.8.0 with revision 3 in the current working tree.
+
+The project embeds product identity, icon, author, description, repository URL, package tags, release notes, readme, logo, and proprietary license metadata. Validate these values before publication.
+
+## Continuous integration
+
+The `Build Dowe LanCaster` workflow runs on Windows for main/master pushes, pull requests, and manual dispatch. It uploads:
 
 - `DoweLanCaster-Windows-x64`
 - `DoweLanCaster-Roku`
 
-The workflow currently builds artifacts; publishing a tagged GitHub Release is a separate repository-maintainer action.
+The workflow builds artifacts but does not itself publish a tagged GitHub Release.
 
-## Version checklist
+## Git checkpoint
 
-Before publishing a version:
+The v0.8.0 checkpoint records tag `v0.8.0` and includes `DoweLanCaster-v0.8.0.bundle`. Verify the documented checkpoint commit, tag, bundle integrity, and CHECKPOINT-HASH before distributing it.
 
-- Update the project `Version`, `AssemblyVersion`, and `FileVersion` together.
-- Update the README release heading and feature summary.
-- Update the Roku manifest version.
-- Ensure the installer version matches the application version.
-- Ensure startup instructions match the current features and version.
-- Run the end-to-end checklist in [Development](Development).
-- Sideload the newly generated Roku ZIP and verify all launch modes.
-- Confirm the Windows package works after extraction on a clean x64 Windows environment.
-- Verify the proprietary license remains in the distributed package as required by the maintainer.
-- Test voice control with the default microphone.
-- Confirm theme selection persists across a restart.
+## Release checklist
 
+- Align project Version, AssemblyVersion, and FileVersion.
+- Align the Roku manifest.
+- Align the Inno Setup version; never rely on the stale fallback.
+- Align ClickOnce application version/revision.
+- Update README, startup instructions, release notes, checkpoint documentation, tag, and bundle.
+- Restore dependencies and produce fresh portable artifacts.
+- Test the complete matrix in [Development](Development).
+- Verify icon, intro resources, tools, receiver ZIP, license, readme, and logo in the package.
+- Test the portable ZIP and installer on a clean Windows x64 environment.
+- Re-sideload and test the current Roku receiver.
+- Verify voice recognition and theme persistence.
+- Publish GitHub Release assets as a separate maintainer action.

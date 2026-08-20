@@ -10,4 +10,3 @@
 - [Architecture](Architecture)
 - [Development](Development)
 - [Building a Release](Building-a-Release)
-

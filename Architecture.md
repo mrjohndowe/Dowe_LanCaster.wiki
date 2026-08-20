@@ -1,51 +1,59 @@
 # Architecture
 
-Dowe LanCaster contains a Windows WPF application and a Roku SceneGraph receiver.
+Dowe LanCaster contains a .NET 8 Windows WPF controller/streaming application and a Roku SceneGraph receiver.
 
 ```text
-Media source
-   │
-   ├─ local file ───────────────────────────────┐
-   ├─ folder item ── FFmpeg transcode ─────────┤
-   ├─ display/window + audio ── FFmpeg ─────────┤
-   └─ public URL ── yt-dlp ── FFmpeg ──────────┤
-                                                  ▼
-                                      Local HTTP/HLS server
-                                      ports 8765–8768
-                                                  │
-                         Roku ECP launch on 8060  │
-                                      ┌───────────┘
-                                      ▼
-                               Roku receiver channel
+Source
+  ├─ local file ───────────────────────────┐
+  ├─ folder item ─ FFmpeg transcode ──────┤
+  ├─ desktop/window + audio ─ FFmpeg ─────┤
+  └─ public URL ─ yt-dlp ─ FFmpeg ────────┤
+                                             ▼
+                                Local HTTP/HLS endpoints
+                                   TCP 8765–8768
+                                             │
+                         ECP launch on 8060   │
+                                  └───────────┤
+                                             ▼
+                                  Roku SceneGraph receiver
 ```
 
-## Windows client
+## Windows project
 
-The Windows project is `src\DoweLanCaster.Windows` and targets `net8.0-windows`. It uses WPF for the interface, Windows Forms APIs where needed by capture/folder dialogs, ASP.NET Core for embedded media servers, NAudio for WASAPI loopback system-audio capture, and System.Speech for Windows speech recognition.
+`src\DoweLanCaster.Windows` targets `net8.0-windows` and produces `DoweLanCaster.exe`. The project explicitly configures its startup object, executable/product identity, icon, author, description, copyright, repository, package tags, release notes, readme, logo, proprietary license, latest analyzer level, and code-style enforcement.
 
-Important service responsibilities:
+Primary technologies:
 
-- `RokuDiscoveryService`: SSDP discovery, LAN fallback scanning, and device-info probes.
-- `RokuClient`: ECP keypresses, text input, app enumeration/launch, receiver launch, and media-player state.
-- `MediaStreamingServer`: direct File Cast HTTP serving on port 8765.
-- `LiveStreamingServer` and `LiveCaptureService`: live capture, FFmpeg, and HLS serving on port 8766.
-- `UrlStreamCaptureService` and `MediaLinkExtractorService`: direct-media detection, yt-dlp extraction, FFmpeg conversion, and HLS on port 8767.
-- `FolderPlaylistService` and `LocalFileHlsTranscoder`: playlist management and per-item HLS conversion on port 8768.
-- `EncoderDetectionService`: detects supported FFmpeg CPU and hardware H.264 encoders.
-- `SettingsService`: persists the last Roku and user preferences.
-- ThemeService: applies persistent light/dark WPF resource brushes through AppSettings.UseDarkMode.
+- WPF for the main UI and dynamic themes
+- Windows Forms APIs where capture or folder integration requires them
+- ASP.NET Core for embedded HTTP/HLS servers
+- FFmpeg/ffprobe for detection, capture, transcoding, and HLS
+- yt-dlp for public page extraction
+- NAudio for WASAPI system-output loopback
+- System.Speech for fixed-grammar Windows voice recognition
 
-The Remote UI maps buttons and a fixed spoken-command grammar to Roku ECP commands. Literal keyboard text remains separate.
+## Service responsibilities
+
+- `RokuDiscoveryService`: SSDP, LAN fallback scanning, and device-info probes.
+- `RokuClient`: ECP commands, text, app listing/launch, receiver launch, and player state.
+- `NetworkHelper`: selects the best PC IPv4 address for the selected Roku.
+- `MediaStreamingServer`: File Cast on TCP 8765.
+- `LiveStreamingServer` and `LiveCaptureService`: Live Cast on TCP 8766.
+- `MediaLinkExtractorService` and `UrlStreamCaptureService`: URL detection/extraction and Link Cast on TCP 8767.
+- `FolderPlaylistService` and `LocalFileHlsTranscoder`: Folder Cast and HLS on TCP 8768.
+- `EncoderDetectionService`: enumerates CPU and hardware H.264 encoders.
+- `AudioDeviceService` and `AudioBackendService`: capture/audio-source integration.
+- `SettingsService`: persists Roku, encoder, audio, folder, playlist, and theme preferences.
+- `ThemeService`: updates application resource brushes for light/dark mode.
+
+## Settings
+
+Persisted settings include the last Roku IP, preferred encoder, bitrate, frame rate, audio source, system-audio option, last folder, recursive folder scanning, repeat mode, auto-next, and Dark Mode.
 
 ## Roku receiver
 
-The Roku project is `src\DoweLanCaster.Roku`. Its `manifest`, `source`, `components`, and images are packaged into `DoweLanCaster-Roku.zip`. The channel accepts launch parameters from the Windows client, identifies HLS where necessary, and plays the advertised stream through a centered/scaled SceneGraph video component.
+`src\DoweLanCaster.Roku` contains the manifest, BrightScript source, SceneGraph component, and icons. The manifest is 0.8.0 and declares HD/FHD UI support. The packaged receiver accepts launch parameters, detects HLS when required, and plays centered/scaled video.
 
-## Media formats
+## Media and security
 
-Transcoded workflows normalize video to H.264 and audio to AAC, delivered as HLS. File Cast intentionally serves the original file and therefore relies on native Roku codec/container compatibility.
-
-## Security boundary
-
-The application exposes unauthenticated local media endpoints while casting. It is intended for a trusted private LAN, not for port forwarding or public hosting. URL extraction respects DRM and site access controls.
-
+Transcoded workflows output H.264/AAC HLS. File Cast intentionally serves the original media. Local stream endpoints are unauthenticated and intended only for a trusted LAN. URL extraction does not circumvent access controls.

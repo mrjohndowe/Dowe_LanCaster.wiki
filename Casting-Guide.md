@@ -1,59 +1,52 @@
 # Casting Guide
 
-Before casting, select a Roku at the top of the application and confirm the receiver is sideloaded. For transcoded workflows, begin with the CPU encoder and a moderate quality setting; switch to a detected hardware encoder after the first successful test.
+Select a Roku before beginning. For transcoded workflows, first test the CPU encoder at a moderate bitrate, then switch to a detected hardware encoder after confirming compatibility.
 
 ## Link Cast
 
-Use Link Cast for direct media URLs or public, non-DRM webpages supported by yt-dlp.
+Use Link Cast for direct HTTP/HTTPS media URLs or public, non-DRM pages supported by yt-dlp.
 
-1. Paste an HTTP or HTTPS URL.
+1. Paste the URL.
 2. Select **Analyze Link**.
-3. Review the detected title, protocol, and source type.
+3. Review the title, protocol, and detected source type.
 4. Choose an encoder and quality.
 5. Select **Stream to Roku**.
 
-Direct media URLs can bypass extraction. Webpage URLs are analyzed by yt-dlp, then FFmpeg reconnects to the media source and produces Roku-compatible H.264/AAC HLS on port 8767. Protected, paywalled, or extraction-blocked media is not supported.
+Direct-media detection can bypass yt-dlp. Page URLs are extracted with yt-dlp, including required HTTP headers, then FFmpeg reconnects and produces H.264/AAC HLS on TCP 8767. Protected, paywalled, authentication-gated, or extraction-blocked media is not supported.
 
 ## Live Cast
 
-Use Live Cast for a desktop, monitor, or application window.
+1. Select a desktop, monitor, or application-window capture source.
+2. Select an audio option:
+   - **System Audio (Default Output)** uses NAudio WASAPI loopback.
+   - **No Audio** creates a silent stream.
+   - A detected DirectShow microphone or input can be selected.
+3. Choose an encoder, bitrate, and frame rate.
+4. Start the stream.
 
-1. Choose a capture source.
-2. Choose an audio source:
-   - **System Audio (Default Output)** captures normal Windows playback through WASAPI loopback.
-   - **No Audio** produces a silent stream.
-   - A microphone or other DirectShow input can be selected when FFmpeg detects it.
-3. Choose an encoder and quality.
-4. Start the live stream.
-
-Live Cast produces HLS on port 8766. System Audio does not require a Stereo Mix driver; the application sends loopback PCM to FFmpeg through a Windows named pipe.
+Live Cast sends video and AAC audio through HLS on TCP 8766. System Audio uses a Windows named pipe to carry loopback PCM to FFmpeg and does not require Stereo Mix.
 
 ## Folder Cast
 
-Folder Cast scans a folder into a managed video playlist.
-
 1. Choose a folder.
-2. Enable subfolder scanning if desired.
-3. Arrange the playlist with sort, move, or shuffle controls.
-4. Choose an encoder and quality. **CPU (libx264)** at roughly **4000 kbps** is a reliable first compatibility test.
-5. Select an item and play it, or double-click the item where playback should begin.
+2. Enable or disable recursive subfolder scanning.
+3. Arrange the playlist with move, sort, or shuffle controls.
+4. For the first test, use CPU/libx264 at approximately 4000 kbps.
+5. Select Play or double-click the desired starting item.
 
-Supported extensions include MP4, M4V, MOV, MKV, WebM, AVI, MPEG/MPG, TS/M2TS/MTS, WMV, and FLV. Each item is transcoded to Roku-friendly H.264/AAC HLS on port 8768.
+Supported extensions include MP4, M4V, MOV, MKV, WebM, AVI, MPEG/MPG, TS/M2TS/MTS, WMV, and FLV. Items are normalized through FFmpeg to Roku-friendly H.264/AAC HLS on TCP 8768.
 
-Playlist controls include previous, play, next, stop, move up/down, A-Z/Z-A sorting, shuffle, repeat off/one/all, auto-play next, and failed-item skipping. The last folder and several playlist preferences are saved.
+Folder Cast provides Previous, Play, Next, Stop, move up/down, A-Z/Z-A sorting, shuffle, repeat off/one/all, automatic next-item playback, failed-item skipping, current-item display, and saved folder preferences.
 
 ## File Cast
 
-Use File Cast to serve one local file to the Roku.
-
-1. Choose a local media file.
+1. Choose one local media file.
 2. Select **Cast to Roku**.
 
-The file server listens on port 8765. Because this workflow serves the selected file directly, playback still depends on the Roku supporting the file's container and codecs. Use Folder Cast when normalization through FFmpeg is preferable.
+File Cast serves the original file on TCP 8765, so the Roku must support the original container and codecs. Use Folder Cast when FFmpeg normalization is required.
 
-## Remote
+## Remote and Voice Control
 
-The redesigned Remote tab resembles a physical Roku remote. It provides Back, Home, Replay, a circular directional pad with OK, playback and volume controls, larger literal-text entry, installed-app listing, and app launching. Remote operations use TCP port 8060 and do not require a media stream.
+The physical-remote-style tab provides Back, Home, Replay, directional navigation, OK, rewind, play/pause, fast forward, volume controls, text entry, installed-app listing, and app launching. Commands use Roku ECP on TCP 8060.
 
-The **Start Voice Control** button enables supported spoken remote commands through Windows speech recognition. See [Remote, Voice Control, and Themes](Remote-Voice-Control-and-Themes) for the full command list.
-
+Voice Control sends a fixed set of recognized commands using the default Windows microphone. See [Remote, Voice Control, and Themes](Remote-Voice-Control-and-Themes).

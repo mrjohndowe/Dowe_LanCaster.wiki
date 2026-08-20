@@ -1,29 +1,34 @@
 # Network and Ports
 
-Dowe LanCaster is designed for a trusted local network. The Windows PC hosts media endpoints, and the Roku connects back to those endpoints during playback.
+Dowe LanCaster is designed for a trusted local IPv4 network. The Windows PC initiates Roku control requests, while the Roku connects back to PC-hosted media endpoints.
 
-| Port | Direction | Purpose |
+| Port | Protocol and direction | Purpose |
 | --- | --- | --- |
-| UDP 1900 | PC ↔ LAN | SSDP Roku discovery. |
-| TCP 8060 | PC → Roku | Roku ECP discovery probes, remote commands, app listing, and receiver launch. |
-| TCP 8765 | Roku → PC | File Cast media server. |
-| TCP 8766 | Roku → PC | Live Cast HLS server. |
-| TCP 8767 | Roku → PC | Link Cast HLS server. |
-| TCP 8768 | Roku → PC | Folder Cast HLS server. |
+| 1900 | UDP, PC ↔ LAN | SSDP Roku discovery. |
+| 8060 | TCP, PC → Roku | Device probes, ECP remote commands, text, app listing/launch, receiver launch, and player state. |
+| 8765 | TCP, Roku → PC | File Cast direct-media server. |
+| 8766 | TCP, Roku → PC | Live Cast HLS server. |
+| 8767 | TCP, Roku → PC | Link Cast HLS server. |
+| 8768 | TCP, Roku → PC | Folder Cast HLS server. |
+
+## Address selection
+
+Streaming servers bind to all PC interfaces. NetworkHelper chooses the best local IPv4 address for reaching the selected Roku and advertises that address in the stream URL. Diagnostics shows the chosen address.
+
+Multiple adapters, VPNs, virtual switches, and containers can cause the wrong address to be selected. If that happens, disable the conflicting adapter temporarily or configure the VPN to permit local-LAN traffic.
 
 ## Firewall guidance
 
-Allow Dowe LanCaster through Windows Firewall on **Private** networks. Avoid opening these ports to the public internet or enabling access on an untrusted public network.
+Allow Dowe LanCaster on **Private** Windows networks. Do not forward ports 8765–8768 through a router, expose them publicly, or enable the application on an untrusted Public network.
 
-If remote commands work but video does not, port 8060 is reachable but the Roku may be unable to connect back to ports 8765–8768. Check Windows Firewall, third-party security software, VPN routing, and router client-isolation settings.
+If Remote works but playback fails, port 8060 is reachable from PC to Roku, but the Roku may not be able to reach the relevant PC streaming port. Check Windows Firewall, third-party security tools, VPN routing, and access-point isolation.
 
-## Network requirements
+## LAN requirements
 
-- The Roku and PC should be on the same IPv4 LAN/subnet.
-- Guest Wi-Fi commonly blocks one client from reaching another; use the normal trusted LAN.
-- A VPN can cause the app to select an address the Roku cannot reach. Temporarily disconnect it or adjust its local-LAN access setting.
-- Wi-Fi access-point isolation must be disabled for peer-to-peer LAN traffic.
-- For stable device selection, consider a DHCP reservation for the Roku.
+- PC and Roku should be on the same reachable IPv4 LAN.
+- Guest Wi-Fi and client isolation commonly block peer-to-peer traffic.
+- Multicast filtering can block SSDP without blocking manual connection.
+- A DHCP reservation can keep the Roku IP stable.
+- Wired Ethernet or strong 5 GHz/6 GHz Wi-Fi improves high-bitrate live streams.
 
-The streaming servers bind to all PC interfaces, while the app advertises a selected LAN IP to the Roku. The Diagnostics tab shows the current address and is useful when multiple adapters are present.
-
+Use [Troubleshooting](Troubleshooting) for symptom-based checks.

@@ -1,73 +1,81 @@
 # Troubleshooting
 
-Start with the application's **Diagnostics** tab. It reports the selected Roku, local IP, FFmpeg and yt-dlp availability, detected encoders, and recent status messages.
+Begin with the **Diagnostics** tab. It reports selected Roku information, local address, FFmpeg and yt-dlp state, encoders, stream information, and recent status.
 
 ## No Roku devices found
 
-1. Confirm the Roku and PC are on the same non-guest LAN.
-2. Confirm the Windows network profile is Private.
-3. Disable client/AP isolation in the router if enabled.
-4. Check that TCP port 8060 is reachable and not blocked by security software.
-5. Enter the Roku IP and select **Add Roku by IP**.
-6. If the manual connection works, SSDP discovery is being filtered; casting can still work through the saved manual address.
+- Confirm PC and Roku are on the same trusted IPv4 LAN.
+- Mark the Windows network as Private.
+- Disable guest-network client isolation.
+- Check multicast/SSDP filtering.
+- Enter the Roku IP and select **Add Roku by IP**.
+- If manual connection works, discovery is filtered but direct operation may still work.
 
-## Remote works, but casting does not
+## Remote works, but casting fails
 
-This usually means the PC can reach Roku port 8060, but the Roku cannot reach the PC's stream server.
+This usually means TCP 8060 works from PC to Roku, while the Roku cannot reach the PC stream.
 
-- Allow Dowe LanCaster through the firewall on private networks.
-- Check the applicable TCP port: 8765, 8766, 8767, or 8768.
-- Temporarily disconnect a VPN or enable its local-network access option.
-- Verify Diagnostics shows the expected LAN IP, not a virtual adapter address.
-- Ensure the sideloaded Roku receiver matches the current release.
+- Allow Dowe LanCaster through Windows Firewall on Private networks.
+- Check TCP 8765, 8766, 8767, or 8768 for the active workflow.
+- Disconnect a VPN temporarily or enable its local-LAN access.
+- Confirm Diagnostics shows a reachable physical-LAN address.
+- Re-sideload the v0.8.0 receiver.
+- Test a short known-good H.264/AAC source.
 
-## FFmpeg not found
+## FFmpeg or yt-dlp is missing
 
-Run `SETUP-DEPENDENCIES.cmd` from the repository root, or keep the `tools\ffmpeg` folder beside the packaged application. A release installation should contain `ffmpeg.exe` and `ffprobe.exe` under that folder.
+Run:
 
-## yt-dlp not found or link analysis fails
+```powershell
+.\SETUP-DEPENDENCIES.cmd
+```
 
-- Run `SETUP-DEPENDENCIES.cmd`, or restore `tools\yt-dlp\yt-dlp.exe` in the application folder.
-- Test a direct media URL to separate extractor trouble from streaming trouble.
-- Some sites change frequently; update yt-dlp and retry.
-- DRM, paywalls, protected playback, authentication gates, and site access controls are intentionally not bypassed.
+A packaged installation should contain `tools\ffmpeg\ffmpeg.exe`, `ffprobe.exe`, and `tools\yt-dlp\yt-dlp.exe`. Direct-media Link Cast can work without yt-dlp, but page extraction cannot.
 
-## Black screen or playback failure
+## Link analysis or playback fails
 
-- For Link, Live, or Folder Cast, try **CPU (libx264)** before a hardware encoder.
-- Lower the quality/bitrate for a congested wireless network.
-- For File Cast, test a Roku-compatible H.264/AAC MP4 or use Folder Cast to transcode the file.
-- Re-sideload `DoweLanCaster-Roku.zip` if the receiver is from an older version.
-- Try a short known-good video to distinguish content-specific errors.
+- Test a direct media URL to separate extraction from streaming.
+- Update yt-dlp when supported sites change.
+- Try CPU/libx264 before a hardware encoder.
+- Reduce bitrate on a congested network.
+- DRM, paywalls, logins, protected playback, and access controls are not bypassed.
 
-## No live audio
+## File Cast fails
 
-- Choose **System Audio (Default Output)** to capture normal Windows playback.
-- Make sure audio is actively playing through the current Windows default output.
-- If using a microphone or other input, confirm FFmpeg lists that DirectShow device.
-- Retry with **No Audio** to determine whether video capture itself is healthy.
+File Cast serves the original file. Test a Roku-compatible H.264/AAC MP4. Use Folder Cast to transcode containers or codecs the Roku cannot play natively.
 
-## Voice control does not start
+## Live video or audio fails
 
-- Confirm Windows has an installed speech recognizer.
-- Confirm the default microphone is enabled and permitted for desktop applications.
-- Select a Roku before speaking a command.
-- Use a phrase from [Remote, Voice Control, and Themes](Remote-Voice-Control-and-Themes).
-- Check the voice status and Diagnostics tab for the specific error.
+- Test **No Audio** to isolate video capture.
+- Use **System Audio (Default Output)** for normal Windows playback.
+- Confirm sound is playing through the current default output.
+- For an input device, confirm FFmpeg detects its DirectShow name.
+- Try CPU/libx264 and a lower bitrate/frame rate.
 
-## Dark Mode is not restored
+## Voice Control fails
 
-- Toggle **Dark Mode** and close the application normally so settings can be saved.
-- Confirm the application can write its settings file.
-- The physical remote intentionally remains dark in both themes.
+- Install a Windows speech recognizer for the current language.
+- Enable and test the default microphone.
+- Permit microphone access for desktop applications.
+- Select a Roku before starting recognition.
+- Speak an exact supported phrase from [Remote, Voice Control, and Themes](Remote-Voice-Control-and-Themes).
+- Check voice status and Diagnostics for recognition or ECP errors.
 
-## Build fails because files are in use
+## Dark Mode does not persist
 
-Close Dowe LanCaster before rebuilding. From PowerShell, a stuck development instance can be stopped with:
+Toggle **Dark Mode**, then close the application normally. Confirm the application can write its settings. The physical remote remains dark by design in either theme.
+
+## Build output is locked
+
+Close Dowe LanCaster, or run:
 
 ```powershell
 Get-Process DoweLanCaster -ErrorAction SilentlyContinue | Stop-Process -Force
+dotnet restore
+dotnet clean
+dotnet build
 ```
 
-Then run `dotnet restore`, `dotnet clean`, and `dotnet build`.
+## Installer version is wrong
 
+The Inno Setup file has a 0.7.0 fallback constant while the application is 0.8.0. Supply the intended version during the installer build or update the definition before publishing.

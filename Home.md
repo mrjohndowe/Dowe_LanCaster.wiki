@@ -1,41 +1,43 @@
 # Dowe LanCaster
 
-Dowe LanCaster is a Windows-to-Roku application for casting media and controlling a Roku over a local network. It can stream local files, folders and playlists, public non-DRM web media, or a live Windows display/window, and it includes a Roku remote and app launcher.
+Dowe LanCaster is a Windows-to-Roku LAN casting, playlist, live-streaming, link-streaming, voice-control, and remote-control application.
 
-The current application version is **0.8.0**. The Windows client targets **Windows x64 / .NET 8**, and the companion Roku channel is installed through Roku developer mode.
+The current release is **v0.8.0**. The Windows client is a 64-bit .NET 8 WPF application, and the companion Roku SceneGraph receiver is installed through Roku developer mode.
 
 ## Start here
 
-1. Follow [Installation](Installation) to prepare the Windows application and Roku receiver.
-2. Complete [Roku Setup](Roku-Setup) and select the Roku in Dowe LanCaster.
+1. Follow [Installation](Installation) to install the Windows application and its dependencies.
+2. Complete [Roku Setup](Roku-Setup) to sideload and connect the receiver.
 3. Choose a workflow in the [Casting Guide](Casting-Guide).
-4. If discovery or playback fails, use [Troubleshooting](Troubleshooting) and the app's **Diagnostics** tab.
+4. Learn the redesigned controls in [Remote, Voice Control, and Themes](Remote-Voice-Control-and-Themes).
+5. Use [Troubleshooting](Troubleshooting) and the in-app Diagnostics tab when something fails.
 
-## What it can do
+## Features
 
 | Feature | Purpose |
 | --- | --- |
-| Link Cast | Extract and transcode a public, non-DRM media URL or webpage with yt-dlp and FFmpeg. |
-| Live Cast | Stream a Windows desktop, monitor, or application window, with optional system or input audio. |
-| Folder Cast | Play a folder of videos as a managed Roku playlist with shuffle, repeat, sorting, and automatic advance. |
-| File Cast | Serve a local media file directly to the Roku. |
-| Remote | Send Roku remote commands, enter text, and launch installed Roku apps. |
-| Voice Control | Use supported spoken Roku commands through Windows speech recognition. |
+| Link Cast | Analyze a public, non-DRM page or direct media URL with yt-dlp and FFmpeg, then deliver Roku-compatible HLS. |
+| Live Cast | Stream a desktop, monitor, or application window with optional system or input audio. |
+| Folder Cast | Play a folder as a managed, transcoded playlist with sorting, shuffle, repeat, auto-next, and failure skipping. |
+| File Cast | Serve one local file directly to the Roku. |
+| Remote | Use a physical-remote-style controller, send text, list installed apps, and launch an app. |
+| Voice Control | Send a fixed set of supported Roku commands using Windows speech recognition and the default microphone. |
 | Themes | Switch the complete Windows interface between persistent light and dark themes. |
-| Diagnostics | Show detected dependencies, selected device, network address, encoder information, and recent status. |
+| Diagnostics | Inspect dependency, encoder, Roku, network, stream, and status information. |
 
 ## New in v0.8.0
 
-- Redesigned physical-remote-style controls for navigation, playback, volume, and text input.
-- Voice control for navigation, playback, volume, power, and replay through the default Windows microphone.
-- Persistent light and dark application themes.
-- NAudio and System.Speech dependencies restored from NuGet.
-
-See [Remote, Voice Control, and Themes](Remote-Voice-Control-and-Themes) for setup and supported commands.
+- Redesigned Roku remote with dedicated navigation, OK, replay, playback, volume, voice, text, and app controls.
+- Windows speech recognition for navigation, playback, replay, power, and volume commands.
+- Persistent application-wide Dark Mode.
+- System.Speech 10.0.11 added alongside NAudio 2.3.0.
+- Versioned application, package, icon, repository, license, release-note, and analysis metadata.
+- Roku receiver manifest updated to 0.8.0.
+- Portable Windows ZIP, Roku receiver ZIP, installer definition, ClickOnce profile, and Git checkpoint assets.
 
 ## Important limits
 
-Dowe LanCaster does not bypass DRM, subscriptions, paywalls, protected playback, or site access controls. The Roku and Windows PC must be reachable on the same local network, and Windows Firewall must allow the application on private networks.
+Dowe LanCaster does not bypass DRM, subscriptions, paywalls, protected playback, authentication requirements, or site access controls. Casting servers are unauthenticated LAN endpoints intended for a trusted private network. Do not expose ports 8765–8768 to the public internet.
 
 ## Wiki contents
 
@@ -48,4 +50,3 @@ Dowe LanCaster does not bypass DRM, subscriptions, paywalls, protected playback,
 - [Architecture](Architecture)
 - [Development](Development)
 - [Building a Release](Building-a-Release)
-

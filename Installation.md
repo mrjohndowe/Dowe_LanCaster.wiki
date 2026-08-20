@@ -2,28 +2,33 @@
 
 ## Requirements
 
-- A 64-bit Windows PC
-- A Roku device or Roku TV on the same LAN as the PC
-- Windows Firewall access on private networks
-- For source builds: the .NET 8 SDK
-- Roku developer mode for sideloading the receiver channel
+- A 64-bit Windows 10 or later PC
+- A Roku device or Roku TV on the same trusted LAN
+- Roku developer mode for sideloading the receiver
+- Windows Firewall access on Private networks
+- For source builds, the .NET 8 SDK and PowerShell
+- For Voice Control, an installed Windows speech recognizer and working default microphone
 
-FFmpeg, ffprobe, and yt-dlp are required for transcoded and link-based workflows. Source builds also restore NAudio 2.3.0 for system-audio capture and System.Speech 10.0.11 for voice control from NuGet.
+Transcoded and URL workflows require FFmpeg and ffprobe. Page extraction requires yt-dlp. Source builds restore NAudio 2.3.0 for WASAPI loopback capture and System.Speech 10.0.11 for voice recognition.
 
-## Install from a release package
+## Portable release
 
 1. Download and extract `DoweLanCaster-Windows-x64.zip`.
-2. Keep the extracted folder together; do not move only `DoweLanCaster.exe` away from its `Resources` and `tools` folders.
+2. Keep the extracted folder intact; do not separate `DoweLanCaster.exe` from `Resources` and `tools`.
 3. Sideload `DoweLanCaster-Roku.zip` by following [Roku Setup](Roku-Setup).
 4. Run `DoweLanCaster.exe`.
-5. Allow the application through Windows Firewall when prompted, limited to private networks.
-6. Select **Scan for Roku Devices**, choose the Roku, and test the **Remote** tab.
+5. Allow Dowe LanCaster through Windows Firewall on Private networks.
+6. Scan for a Roku, select it, and test the Remote tab.
 
-The repository also contains an Inno Setup definition for a conventional 64-bit Windows installer. The portable ZIP remains available.
+The application is self-contained for Windows x64. FFmpeg, ffprobe, yt-dlp, the Roku receiver ZIP, resources, and startup instructions are copied into the packaged distribution.
 
-## Install from source
+## Windows installer
 
-From the repository root:
+The repository includes an Inno Setup definition under `installer\DoweLanCaster.iss`. It targets 64-bit Windows 10 or later, installs under Program Files, creates a Start-menu shortcut, offers an optional desktop shortcut, supports uninstall, and can launch the application after setup.
+
+Release maintainers must supply the correct version to Inno Setup. The definition currently contains a 0.7.0 fallback constant, while the application is 0.8.0; do not publish an installer that relies on that stale fallback.
+
+## Build from source
 
 ```powershell
 .\SETUP-DEPENDENCIES.cmd
@@ -31,28 +36,28 @@ dotnet restore
 dotnet build
 ```
 
-The dependency setup installs FFmpeg/ffprobe under `tools\ffmpeg` and yt-dlp under `tools\yt-dlp`.
+Dependency setup installs FFmpeg/ffprobe under `tools\ffmpeg` and yt-dlp under `tools\yt-dlp`.
 
-To build complete distributable packages instead:
+For complete portable artifacts:
 
 ```powershell
 .\BUILD-RELEASE.cmd
 ```
 
-The output is placed in `dist`:
+Expected output:
 
-- `DoweLanCaster-Windows-x64.zip`
-- `DoweLanCaster-Roku.zip`
+- `dist\DoweLanCaster-Windows-x64.zip`
+- `dist\DoweLanCaster-Roku.zip`
 
 ## First-run checklist
 
-- The Roku and PC are on the same local network.
-- The active Windows network is marked **Private**.
-- The Windows firewall allows Dowe LanCaster on private networks.
-- The Dowe LanCaster Roku receiver has been sideloaded.
-- FFmpeg is detected in the **Diagnostics** tab.
-- yt-dlp is detected if you plan to use webpage URLs in Link Cast.
-- A Windows speech recognizer and working default microphone are available if you plan to use Voice Control.
+- Roku and PC are on the same non-guest IPv4 LAN.
+- Windows identifies the active network as Private.
+- Firewall access is enabled only for trusted networks.
+- The current Dowe LanCaster receiver is sideloaded.
+- Diagnostics reports FFmpeg.
+- Diagnostics reports yt-dlp when Link Cast page extraction is needed.
+- A Windows speech recognizer and default microphone are available for Voice Control.
+- The selected Roku responds to an on-screen Remote command.
 
-Next: [Roku Setup](Roku-Setup) and the [Casting Guide](Casting-Guide).
-
+Next: [Roku Setup](Roku-Setup) and [Casting Guide](Casting-Guide).

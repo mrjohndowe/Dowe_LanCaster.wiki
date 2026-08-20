@@ -1,35 +1,38 @@
 # Roku Setup
 
-Dowe LanCaster uses a companion Roku receiver. Install the packaged `DoweLanCaster-Roku.zip` through Roku's developer-mode sideload page.
+Dowe LanCaster uses a companion Roku SceneGraph receiver. The current receiver manifest is version **0.8.0** and supports HD and Full HD Roku UI resolutions.
 
 ## Sideload the receiver
 
-1. Enable developer mode on the Roku using Roku's official developer-mode procedure.
-2. Note the Roku IP address shown during developer setup.
-3. From a PC on the same LAN, open the Roku developer web page at `http://ROKU-IP`.
+1. Enable Roku developer mode using Roku's official developer-mode procedure.
+2. Record the Roku IP address shown during setup.
+3. From a PC on the same LAN, open `http://ROKU-IP`.
 4. Sign in with the developer credentials configured on the Roku.
-5. Upload and install `dist\DoweLanCaster-Roku.zip` from a source checkout, or the copy included in the Windows release package.
-6. Reinstall the package whenever the Roku receiver source changes or a release specifically requests it.
+5. Upload `DoweLanCaster-Roku.zip` from the portable release or `dist` folder.
+6. Install the package.
+7. Re-sideload after receiver changes or when upgrading from an older Dowe LanCaster receiver.
 
-Roku permits one developer-sideloaded channel at a time. Installing another development channel can replace Dowe LanCaster.
+A Roku normally permits one developer-sideloaded channel at a time. Installing a different development channel can replace Dowe LanCaster.
 
 ## Connect from Windows
 
 1. Launch Dowe LanCaster.
 2. Select **Scan for Roku Devices**.
-3. Choose the Roku from the device list.
-4. If discovery finds nothing, enter the Roku's IP address and select **Add Roku by IP**.
-5. Open **Remote** and send a harmless command, such as a directional key, to confirm connectivity.
+3. Select the Roku in the device list.
+4. If discovery fails, enter its IPv4 address and select **Add Roku by IP**.
+5. Open Remote and send a directional command.
+6. Start with a short known-good video before testing more complex workflows.
 
-The app discovers Roku devices through SSDP and a LAN fallback scan. Manual connection probes the Roku External Control Protocol (ECP) service on TCP port 8060.
-
-## When the Roku IP changes
-
-Dowe LanCaster saves the last Roku IP. If DHCP assigns a new address, scan again or enter the new address manually. A DHCP reservation in the router can keep the Roku address stable.
+Automatic discovery uses SSDP plus a local-network fallback scan. Manual connection probes the Roku External Control Protocol service on TCP 8060.
 
 ## Receiver behavior
 
-The Windows app launches the sideloaded receiver and passes it the media type and a local HTTP/HLS stream URL. The receiver displays the stream centered and scaled on the Roku. Playback availability therefore depends on the Roku being able to reach the PC's LAN address and the relevant casting port.
+The Windows client launches the developer receiver with media type and stream URL parameters. The receiver identifies HLS when needed and plays the supplied stream with a centered, scaled SceneGraph video component.
 
-See [Network and Ports](Network-and-Ports) for firewall details.
+The Roku must be able to connect back to the PC address advertised by Dowe LanCaster. A working Remote tab proves PC-to-Roku access on port 8060; it does not prove Roku-to-PC access to streaming ports 8765–8768.
 
+## Address changes
+
+Dowe LanCaster saves the last Roku IP address. If DHCP changes it, scan again or enter the new address. A router DHCP reservation can keep the address stable.
+
+See [Network and Ports](Network-and-Ports) and [Troubleshooting](Troubleshooting).

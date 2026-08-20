@@ -2,27 +2,30 @@
 
 ## Prerequisites
 
-- Windows
+- Windows 10 or later
 - .NET 8 SDK
 - PowerShell
 - FFmpeg and ffprobe
-- yt-dlp for Link Cast webpage extraction
-- A Roku with developer mode enabled for end-to-end receiver testing
-- An installed Windows speech recognizer and microphone for voice-control testing
+- yt-dlp
+- Roku developer mode and a test Roku
+- Windows speech recognizer and microphone for Voice Control testing
+- Inno Setup when building the installer
 
 ## Repository layout
 
 | Path | Purpose |
 | --- | --- |
-| `src\DoweLanCaster.Windows` | WPF Windows application and services. |
-| `src\DoweLanCaster.Roku` | Roku SceneGraph receiver source and manifest. |
-| `scripts` | Dependency setup, Roku packaging, checks, and release automation. |
-| `docs` | Historical phase notes and feature-specific documentation. |
-| `dist` | Generated Windows and Roku packages. |
-| `tools\ffmpeg` | Local FFmpeg binaries. |
-| `tools\yt-dlp` | Local yt-dlp binary. |
+| `src\DoweLanCaster.Windows` | WPF Windows application, models, resources, settings, and services. |
+| `src\DoweLanCaster.Roku` | Roku manifest, BrightScript, SceneGraph component, and icons. |
+| `scripts` | Dependency setup, FFmpeg checks, Roku packaging, and portable release automation. |
+| `installer` | Inno Setup definition. |
+| `docs` | Feature, phase, release, checkpoint, and system-audio notes. |
+| `dist` | Generated portable Windows and Roku artifacts. |
+| `tools\ffmpeg` | FFmpeg toolchain. |
+| `tools\yt-dlp` | yt-dlp executable. |
+| `Dowe_LanCaster.wiki` | Dedicated GitHub Wiki repository, included by the main repository as a submodule. |
 
-## Build locally
+## Build
 
 ```powershell
 .\SETUP-DEPENDENCIES.cmd
@@ -30,35 +33,39 @@ dotnet restore
 dotnet build
 ```
 
-If a running application locks build output, close it or stop the `DoweLanCaster` process before rebuilding.
+The project uses nullable reference types, implicit usings, WPF, Windows Forms integration, latest analysis rules, and code-style enforcement. The development launch profile enables managed and native debugging.
 
-## Package the Roku channel
+If output is locked, close the application or stop the `DoweLanCaster` process before rebuilding.
+
+## Package the Roku receiver
 
 ```powershell
 .\scripts\Package-Roku.ps1
 ```
 
-The script creates `dist\DoweLanCaster-Roku.zip` while preserving the Roku `source` and `components` directory structure.
+The package must preserve `manifest`, `source`, `components`, and image paths inside `dist\DoweLanCaster-Roku.zip`.
 
-## Testing checklist
+## Test matrix
 
-- Discovery: automatic scan and manual IP connection.
-- Remote: navigation, playback keys, text entry, installed-app listing, and app launch.
-- Voice: start/stop recognition, aliases, missing recognizer/microphone, and command delivery.
-- Themes: switching, control coverage, persistence, and remote-panel appearance.
-- File Cast: a known Roku-compatible local MP4.
-- Live Cast: desktop/monitor/window, both silent and with system audio.
-- Link Cast: a direct URL and a public webpage URL.
-- Folder Cast: mixed formats, auto-next, repeat modes, shuffle, and a deliberately invalid item to test skipping.
-- Networking: clean failure messages when firewall or ports are unavailable.
-- Encoders: CPU baseline, then each detected hardware encoder.
-- Roku: current receiver package sideloaded after receiver changes.
+- Startup: intro MP4 and PNG fallback.
+- Discovery: SSDP, fallback scan, manual IP, saved Roku.
+- Remote: every navigation, playback, replay, volume, power, text, app-list, and app-launch action.
+- Voice: start/stop, all aliases, missing recognizer/microphone, confidence handling, and ECP delivery.
+- Themes: all controls in light/dark mode and persistence across restart.
+- Link Cast: direct URL, public page extraction, headers, reconnect, and failure limits.
+- Live Cast: desktop, monitor, window, no audio, system audio, and DirectShow input.
+- Folder Cast: mixed formats, recursion, ordering, shuffle, repeat, auto-next, failure skipping, and saved preferences.
+- File Cast: compatible media and unsupported-codec behavior.
+- Encoders: CPU baseline and each detected hardware path.
+- Network: firewall denial, VPN/adapter selection, client isolation, and each streaming port.
+- Packaging: portable ZIP, Roku ZIP, installer, icon/resources, license/readme/logo, and clean-machine launch.
 
-## Continuous integration
+## CI and source control
 
-The GitHub Actions workflow runs on Windows for pushes to `main`/`master`, pull requests, and manual dispatch. It installs .NET 8, prepares dependencies, builds the portable release, and uploads Windows and Roku artifacts. The project and Roku manifest are version 0.8.0.
+The Windows GitHub Actions workflow runs on pushes to `main`/`master`, pull requests, and manual dispatch. It installs .NET 8, prepares dependencies, builds the portable release, and uploads Windows and Roku artifacts.
+
+The wiki is a separate Git repository/submodule. Commit and push wiki changes from inside `Dowe_LanCaster.wiki`; do not accidentally stage malformed or unrelated paths in that repository.
 
 ## Licensing
 
-This repository is proprietary and all rights are reserved. The license prohibits copying, modification, distribution, sublicensing, reverse engineering, and derivative works without prior written permission from the copyright holder. Confirm authorization before contributing or redistributing builds.
-
+The software is proprietary and all rights are reserved. Copying, modification, distribution, sublicensing, reverse engineering, and derivative works require prior written permission from the copyright holder.
