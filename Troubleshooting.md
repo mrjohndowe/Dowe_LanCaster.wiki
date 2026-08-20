@@ -79,3 +79,7 @@ dotnet build
 ## Installer version is wrong
 
 The Inno Setup file has a 0.7.0 fallback constant while the application is 0.8.0. Supply the intended version during the installer build or update the definition before publishing.
+
+<!-- AUTO:RELEASE-SNAPSHOT:START -->
+> **Current release snapshot:** [GitHub release v0.9.0](https://github.com/mrjohndowe/Dowe_LanCaster/releases/tag/v0.9.0) · Windows app `0.9.0` · Roku receiver `0.9.0` · Updated 2026-08-20 UTC
+<!-- AUTO:RELEASE-SNAPSHOT:END -->

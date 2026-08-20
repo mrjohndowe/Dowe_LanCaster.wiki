@@ -32,3 +32,7 @@ If Remote works but playback fails, port 8060 is reachable from PC to Roku, but 
 - Wired Ethernet or strong 5 GHz/6 GHz Wi-Fi improves high-bitrate live streams.
 
 Use [Troubleshooting](Troubleshooting) for symptom-based checks.
+
+<!-- AUTO:RELEASE-SNAPSHOT:START -->
+> **Current release snapshot:** [GitHub release v0.9.0](https://github.com/mrjohndowe/Dowe_LanCaster/releases/tag/v0.9.0) · Windows app `0.9.0` · Roku receiver `0.9.0` · Updated 2026-08-20 UTC
+<!-- AUTO:RELEASE-SNAPSHOT:END -->

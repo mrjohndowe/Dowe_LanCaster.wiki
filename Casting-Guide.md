@@ -50,3 +50,7 @@ File Cast serves the original file on TCP 8765, so the Roku must support the ori
 The physical-remote-style tab provides Back, Home, Replay, directional navigation, OK, rewind, play/pause, fast forward, volume controls, text entry, installed-app listing, and app launching. Commands use Roku ECP on TCP 8060.
 
 Voice Control sends a fixed set of recognized commands using the default Windows microphone. See [Remote, Voice Control, and Themes](Remote-Voice-Control-and-Themes).
+
+<!-- AUTO:RELEASE-SNAPSHOT:START -->
+> **Current release snapshot:** [GitHub release v0.9.0](https://github.com/mrjohndowe/Dowe_LanCaster/releases/tag/v0.9.0) · Windows app `0.9.0` · Roku receiver `0.9.0` · Updated 2026-08-20 UTC
+<!-- AUTO:RELEASE-SNAPSHOT:END -->

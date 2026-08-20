@@ -57,3 +57,7 @@ If recognition cannot start, verify that Windows has a speech recognizer, the de
 If speech is recognized but no Roku action occurs, test the corresponding on-screen button. If that also fails, troubleshoot the selected Roku and TCP 8060.
 
 If Dark Mode does not persist, toggle it and close the application normally so SettingsService can save the value.
+
+<!-- AUTO:RELEASE-SNAPSHOT:START -->
+> **Current release snapshot:** [GitHub release v0.9.0](https://github.com/mrjohndowe/Dowe_LanCaster/releases/tag/v0.9.0) · Windows app `0.9.0` · Roku receiver `0.9.0` · Updated 2026-08-20 UTC
+<!-- AUTO:RELEASE-SNAPSHOT:END -->

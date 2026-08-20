@@ -36,3 +36,7 @@ The Roku must be able to connect back to the PC address advertised by Dowe LanCa
 Dowe LanCaster saves the last Roku IP address. If DHCP changes it, scan again or enter the new address. A router DHCP reservation can keep the address stable.
 
 See [Network and Ports](Network-and-Ports) and [Troubleshooting](Troubleshooting).
+
+<!-- AUTO:RELEASE-SNAPSHOT:START -->
+> **Current release snapshot:** [GitHub release v0.9.0](https://github.com/mrjohndowe/Dowe_LanCaster/releases/tag/v0.9.0) · Windows app `0.9.0` · Roku receiver `0.9.0` · Updated 2026-08-20 UTC
+<!-- AUTO:RELEASE-SNAPSHOT:END -->

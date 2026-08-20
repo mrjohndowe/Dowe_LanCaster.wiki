@@ -10,3 +10,7 @@
 - [Architecture](Architecture)
 - [Development](Development)
 - [Building a Release](Building-a-Release)
+
+<!-- AUTO:LATEST-RELEASE:START -->
+- [Latest Release (v0.9.0)](Release-v0.9.0)
+<!-- AUTO:LATEST-RELEASE:END -->

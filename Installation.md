@@ -61,3 +61,7 @@ Expected output:
 - The selected Roku responds to an on-screen Remote command.
 
 Next: [Roku Setup](Roku-Setup) and [Casting Guide](Casting-Guide).
+
+<!-- AUTO:RELEASE-SNAPSHOT:START -->
+> **Current release snapshot:** [GitHub release v0.9.0](https://github.com/mrjohndowe/Dowe_LanCaster/releases/tag/v0.9.0) · Windows app `0.9.0` · Roku receiver `0.9.0` · Updated 2026-08-20 UTC
+<!-- AUTO:RELEASE-SNAPSHOT:END -->
