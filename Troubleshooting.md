@@ -81,5 +81,5 @@ dotnet build
 The Inno Setup file has a 0.7.0 fallback constant while the application is 0.8.0. Supply the intended version during the installer build or update the definition before publishing.
 
 <!-- AUTO:RELEASE-SNAPSHOT:START -->
-> **Current release snapshot:** [GitHub release v0.9.5.12](https://github.com/mrjohndowe/Dowe_LanCaster/releases/tag/v0.9.5.12) · Windows app `0.9.5.12` · Roku receiver `0.9.12` · Updated 2026-08-30 UTC
+> **Current release snapshot:** [GitHub release v0.9.5.13](https://github.com/mrjohndowe/Dowe_LanCaster/releases/tag/v0.9.5.13) · Windows app `0.9.5.13` · Roku receiver `0.9.13` · Updated 2026-08-30 UTC
 <!-- AUTO:RELEASE-SNAPSHOT:END -->

@@ -52,11 +52,11 @@ Dowe LanCaster does not bypass DRM, subscriptions, paywalls, protected playback,
 - [Building a Release](Building-a-Release)
 
 <!-- AUTO:RELEASE-SNAPSHOT:START -->
-> **Current release snapshot:** [GitHub release v0.9.5.12](https://github.com/mrjohndowe/Dowe_LanCaster/releases/tag/v0.9.5.12) · Windows app `0.9.5.12` · Roku receiver `0.9.12` · Updated 2026-08-30 UTC
+> **Current release snapshot:** [GitHub release v0.9.5.13](https://github.com/mrjohndowe/Dowe_LanCaster/releases/tag/v0.9.5.13) · Windows app `0.9.5.13` · Roku receiver `0.9.13` · Updated 2026-08-30 UTC
 <!-- AUTO:RELEASE-SNAPSHOT:END -->
 
 <!-- AUTO:NEW-IN-RELEASE:START -->
-## New in v0.9.5.12
+## New in v0.9.5.13
 
 Release details are available in the GitHub release notes.
 <!-- AUTO:NEW-IN-RELEASE:END -->
