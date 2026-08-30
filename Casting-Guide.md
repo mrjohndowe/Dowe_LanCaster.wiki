@@ -52,5 +52,5 @@ The physical-remote-style tab provides Back, Home, Replay, directional navigatio
 Voice Control sends a fixed set of recognized commands using the default Windows microphone. See [Remote, Voice Control, and Themes](Remote-Voice-Control-and-Themes).
 
 <!-- AUTO:RELEASE-SNAPSHOT:START -->
-> **Current release snapshot:** [GitHub release v0.9.5.13](https://github.com/mrjohndowe/Dowe_LanCaster/releases/tag/v0.9.5.13) · Windows app `0.9.5.13` · Roku receiver `0.9.13` · Updated 2026-08-30 UTC
+> **Current release snapshot:** [GitHub release v0.9.5.14](https://github.com/mrjohndowe/Dowe_LanCaster/releases/tag/v0.9.5.14) · Windows app `0.9.5.14` · Roku receiver `0.9.14` · Updated 2026-08-30 UTC
 <!-- AUTO:RELEASE-SNAPSHOT:END -->
