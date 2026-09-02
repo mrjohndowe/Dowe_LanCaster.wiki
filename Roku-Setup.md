@@ -38,5 +38,5 @@ Dowe LanCaster saves the last Roku IP address. If DHCP changes it, scan again or
 See [Network and Ports](Network-and-Ports) and [Troubleshooting](Troubleshooting).
 
 <!-- AUTO:RELEASE-SNAPSHOT:START -->
-> **Current release snapshot:** [GitHub release v0.9.5.18](https://github.com/mrjohndowe/Dowe_LanCaster/releases/tag/v0.9.5.18) · Windows app `0.9.5.18` · Roku receiver `0.9.18` · Updated 2026-09-02 UTC
+> **Current release snapshot:** [GitHub release v0.9.5.19](https://github.com/mrjohndowe/Dowe_LanCaster/releases/tag/v0.9.5.19) · Windows app `0.9.5.19` · Roku receiver `0.9.19` · Updated 2026-09-02 UTC
 <!-- AUTO:RELEASE-SNAPSHOT:END -->
