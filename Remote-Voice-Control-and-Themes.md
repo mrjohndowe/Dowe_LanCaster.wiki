@@ -59,5 +59,5 @@ If speech is recognized but no Roku action occurs, test the corresponding on-scr
 If Dark Mode does not persist, toggle it and close the application normally so SettingsService can save the value.
 
 <!-- AUTO:RELEASE-SNAPSHOT:START -->
-> **Current release snapshot:** [GitHub release v0.9.5.20](https://github.com/mrjohndowe/Dowe_LanCaster/releases/tag/v0.9.5.20) · Windows app `0.9.5.20` · Roku receiver `0.9.20` · Updated 2026-09-02 UTC
+> **Current release snapshot:** [GitHub release v0.9.5.21](https://github.com/mrjohndowe/Dowe_LanCaster/releases/tag/v0.9.5.21) · Windows app `0.9.5.21` · Roku receiver `0.9.21` · Updated 2026-09-02 UTC
 <!-- AUTO:RELEASE-SNAPSHOT:END -->
