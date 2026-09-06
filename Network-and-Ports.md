@@ -34,5 +34,5 @@ If Remote works but playback fails, port 8060 is reachable from PC to Roku, but 
 Use [Troubleshooting](Troubleshooting) for symptom-based checks.
 
 <!-- AUTO:RELEASE-SNAPSHOT:START -->
-> **Current release snapshot:** [GitHub release v0.9.5.36](https://github.com/mrjohndowe/Dowe_LanCaster/releases/tag/v0.9.5.36) · Windows app `0.9.5.36` · Roku receiver `0.9.36` · Updated 2026-09-06 UTC
+> **Current release snapshot:** [GitHub release v0.9.5.37](https://github.com/mrjohndowe/Dowe_LanCaster/releases/tag/v0.9.5.37) · Windows app `0.9.5.37` · Roku receiver `0.9.37` · Updated 2026-09-06 UTC
 <!-- AUTO:RELEASE-SNAPSHOT:END -->
