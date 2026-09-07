@@ -12,5 +12,5 @@
 - [Building a Release](Building-a-Release)
 
 <!-- AUTO:LATEST-RELEASE:START -->
-- [Latest Release (v0.9.5.39)](Release-v0.9.5.39)
+- [Latest Release (v0.9.5.40)](Release-v0.9.5.40)
 <!-- AUTO:LATEST-RELEASE:END -->
