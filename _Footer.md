@@ -1,1 +1,1 @@
-Dowe LanCaster v0.9.5.37 · Windows-to-Roku LAN casting, streaming, voice control, and remote control · Updated 2026-09-06 UTC · Proprietary software, all rights reserved.
+Dowe LanCaster v0.9.5.38 · Windows-to-Roku LAN casting, streaming, voice control, and remote control · Updated 2026-09-07 UTC · Proprietary software, all rights reserved.
