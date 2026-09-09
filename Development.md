@@ -71,5 +71,5 @@ The wiki is a separate Git repository/submodule. Commit and push wiki changes fr
 The software is proprietary and all rights are reserved. Copying, modification, distribution, sublicensing, reverse engineering, and derivative works require prior written permission from the copyright holder.
 
 <!-- AUTO:RELEASE-SNAPSHOT:START -->
-> **Current release snapshot:** [GitHub release v0.9.5.42](https://github.com/mrjohndowe/Dowe_LanCaster/releases/tag/v0.9.5.42) · Windows app `0.9.5.42` · Roku receiver `0.9.42` · Updated 2026-09-07 UTC
+> **Current release snapshot:** [GitHub release v0.9.5.43](https://github.com/mrjohndowe/Dowe_LanCaster/releases/tag/v0.9.5.43) · Windows app `0.9.5.43` · Roku receiver `0.9.43` · Updated 2026-09-09 UTC
 <!-- AUTO:RELEASE-SNAPSHOT:END -->
