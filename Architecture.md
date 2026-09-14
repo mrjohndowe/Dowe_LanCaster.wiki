@@ -59,5 +59,5 @@ Persisted settings include the last Roku IP, preferred encoder, bitrate, frame r
 Transcoded workflows output H.264/AAC HLS. File Cast intentionally serves the original media. Local stream endpoints are unauthenticated and intended only for a trusted LAN. URL extraction does not circumvent access controls.
 
 <!-- AUTO:RELEASE-SNAPSHOT:START -->
-> **Current release snapshot:** [GitHub release v0.9.5.45](https://github.com/mrjohndowe/Dowe_LanCaster/releases/tag/v0.9.5.45) · Windows app `0.9.5.45` · Roku receiver `0.9.45` · Updated 2026-09-09 UTC
+> **Current release snapshot:** [GitHub release v0.9.5.46](https://github.com/mrjohndowe/Dowe_LanCaster/releases/tag/v0.9.5.46) · Windows app `0.9.5.46` · Roku receiver `0.9.46` · Updated 2026-09-14 UTC
 <!-- AUTO:RELEASE-SNAPSHOT:END -->
