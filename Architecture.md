@@ -4,17 +4,17 @@ Dowe LanCaster contains a .NET 8 Windows WPF controller/streaming application an
 
 ```text
 Source
-  ├─ local file ───────────────────────────┐
-  ├─ folder item ─ FFmpeg transcode ──────┤
-  ├─ desktop/window + audio ─ FFmpeg ─────┤
-  └─ public URL ─ yt-dlp ─ FFmpeg ────────┤
-                                             ▼
+  â”œâ”€ local file â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”
+  â”œâ”€ folder item â”€ FFmpeg transcode â”€â”€â”€â”€â”€â”€â”¤
+  â”œâ”€ desktop/window + audio â”€ FFmpeg â”€â”€â”€â”€â”€â”¤
+  â””â”€ public URL â”€ yt-dlp â”€ FFmpeg â”€â”€â”€â”€â”€â”€â”€â”€â”¤
+                                             â–¼
                                 Local HTTP/HLS endpoints
-                                   TCP 8765–8768
-                                             │
-                         ECP launch on 8060   │
-                                  └───────────┤
-                                             ▼
+                                   TCP 8765â€“8768
+                                             â”‚
+                         ECP launch on 8060   â”‚
+                                  â””â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”¤
+                                             â–¼
                                   Roku SceneGraph receiver
 ```
 

@@ -37,7 +37,7 @@ The current release is **v0.9.5.12**. The Windows client is a 64-bit .NET 8 WPF 
 
 ## Important limits
 
-Dowe LanCaster does not bypass DRM, subscriptions, paywalls, protected playback, authentication requirements, or site access controls. Casting servers are unauthenticated LAN endpoints intended for a trusted private network. Do not expose ports 8765–8768 to the public internet.
+Dowe LanCaster does not bypass DRM, subscriptions, paywalls, protected playback, authentication requirements, or site access controls. Casting servers are unauthenticated LAN endpoints intended for a trusted private network. Do not expose ports 8765â€“8768 to the public internet.
 
 ## Wiki contents
 

@@ -29,7 +29,7 @@ Automatic discovery uses SSDP plus a local-network fallback scan. Manual connect
 
 The Windows client launches the developer receiver with media type and stream URL parameters. The receiver identifies HLS when needed and plays the supplied stream with a centered, scaled SceneGraph video component.
 
-The Roku must be able to connect back to the PC address advertised by Dowe LanCaster. A working Remote tab proves PC-to-Roku access on port 8060; it does not prove Roku-to-PC access to streaming ports 8765–8768.
+The Roku must be able to connect back to the PC address advertised by Dowe LanCaster. A working Remote tab proves PC-to-Roku access on port 8060; it does not prove Roku-to-PC access to streaming ports 8765â€“8768.
 
 ## Address changes
 

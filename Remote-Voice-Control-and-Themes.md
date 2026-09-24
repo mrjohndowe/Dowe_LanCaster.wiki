@@ -11,7 +11,7 @@ Select a Roku before using the remote. The controller provides:
 - Dedicated OK/Select
 - Rewind, Play/Pause, and Fast Forward
 - Volume Down, Mute, and Volume Up
-- Large keyboard text input with the placeholder “Type or dictate text to your Roku...”
+- Large keyboard text input with the placeholder â€œType or dictate text to your Roku...â€
 - Send Text to Roku
 - Installed-app refresh, selection, double-click launch, and Launch Selected App
 

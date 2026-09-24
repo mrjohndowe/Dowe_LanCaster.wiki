@@ -4,12 +4,12 @@ Dowe LanCaster is designed for a trusted local IPv4 network. The Windows PC init
 
 | Port | Protocol and direction | Purpose |
 | --- | --- | --- |
-| 1900 | UDP, PC ↔ LAN | SSDP Roku discovery. |
-| 8060 | TCP, PC → Roku | Device probes, ECP remote commands, text, app listing/launch, receiver launch, and player state. |
-| 8765 | TCP, Roku → PC | File Cast direct-media server. |
-| 8766 | TCP, Roku → PC | Live Cast HLS server. |
-| 8767 | TCP, Roku → PC | Link Cast HLS server. |
-| 8768 | TCP, Roku → PC | Folder Cast HLS server. |
+| 1900 | UDP, PC â†” LAN | SSDP Roku discovery. |
+| 8060 | TCP, PC â†’ Roku | Device probes, ECP remote commands, text, app listing/launch, receiver launch, and player state. |
+| 8765 | TCP, Roku â†’ PC | File Cast direct-media server. |
+| 8766 | TCP, Roku â†’ PC | Live Cast HLS server. |
+| 8767 | TCP, Roku â†’ PC | Link Cast HLS server. |
+| 8768 | TCP, Roku â†’ PC | Folder Cast HLS server. |
 
 ## Address selection
 
@@ -19,7 +19,7 @@ Multiple adapters, VPNs, virtual switches, and containers can cause the wrong ad
 
 ## Firewall guidance
 
-Allow Dowe LanCaster on **Private** Windows networks. Do not forward ports 8765–8768 through a router, expose them publicly, or enable the application on an untrusted Public network.
+Allow Dowe LanCaster on **Private** Windows networks. Do not forward ports 8765â€“8768 through a router, expose them publicly, or enable the application on an untrusted Public network.
 
 If Remote works but playback fails, port 8060 is reachable from PC to Roku, but the Roku may not be able to reach the relevant PC streaming port. Check Windows Firewall, third-party security tools, VPN routing, and access-point isolation.
 
