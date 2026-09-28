@@ -52,19 +52,22 @@ Dowe LanCaster does not bypass DRM, subscriptions, paywalls, protected playback,
 - [Building a Release](Building-a-Release)
 
 <!-- AUTO:RELEASE-SNAPSHOT:START -->
-> **Current release snapshot:** [GitHub release v0.9.5.73](https://github.com/mrjohndowe/Dowe_LanCaster/releases/tag/v0.9.5.73) · Windows app `0.9.5.73` · Roku receiver `0.9.53` · Updated 2026-09-28 UTC
+> **Current release snapshot:** [GitHub release v0.9.5.74](https://github.com/mrjohndowe/Dowe_LanCaster/releases/tag/v0.9.5.74) · Windows app `0.9.5.74` · Roku receiver `0.9.53` · Updated 2026-09-28 UTC
 <!-- AUTO:RELEASE-SNAPSHOT:END -->
 
 <!-- AUTO:NEW-IN-RELEASE:START -->
-## New in v0.9.5.73
+## New in v0.9.5.74
+
+### Added
+
+- Added the Windows **Link Playlist** tab. Queue public media links, reorder
+  them, and automatically stream each completed item to Roku through the same
+  extraction, HLS, encoder, audio, and AirPlay path as Link Cast.
 
 ### Fixed
 
-- Kept the Safari AirPlay session connected while Folder Cast advances to the
-  next video. The existing player now receives the next HLS stream directly,
-  rather than reloading the handoff page and losing its selected Roku.
-- Reported the completion revision for the currently playing Folder Cast item,
-  allowing a full AirPlay playlist to continue advancing automatically.
-- Retried the FFmpeg download and added a fallback provider so a temporary
-  503 response does not immediately fail the Windows build-artifact workflow.
+- Made the local web Roku remote send Home, Back, Power, absolute volume, and
+  text commands to the selected Roku instead of leaving showcase buttons idle.
+- Connected the web remote's Voice Control and Private Listening buttons to
+  the Dowe LanCaster companion service on the PC.
 <!-- AUTO:NEW-IN-RELEASE:END -->
