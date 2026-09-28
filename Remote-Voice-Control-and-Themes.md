@@ -11,7 +11,7 @@ Select a Roku before using the remote. The controller provides:
 - Dedicated OK/Select
 - Rewind, Play/Pause, and Fast Forward
 - Volume Down, Mute, and Volume Up
-- Large keyboard text input with the placeholder â€œType or dictate text to your Roku...â€
+- Large keyboard text input with the placeholder Ã¢â‚¬Å“Type or dictate text to your Roku...Ã¢â‚¬Â
 - Send Text to Roku
 - Installed-app refresh, selection, double-click launch, and Launch Selected App
 
@@ -59,5 +59,5 @@ If speech is recognized but no Roku action occurs, test the corresponding on-scr
 If Dark Mode does not persist, toggle it and close the application normally so SettingsService can save the value.
 
 <!-- AUTO:RELEASE-SNAPSHOT:START -->
-> **Current release snapshot:** [GitHub release v0.9.5.71](https://github.com/mrjohndowe/Dowe_LanCaster/releases/tag/v0.9.5.71) · Windows app `0.9.5.71` · Roku receiver `0.9.53` · Updated 2026-09-25 UTC
+> **Current release snapshot:** Git tag `v0.9.5.72` Â· Windows app `0.9.5.72` Â· Roku receiver `0.9.53` Â· Updated 2026-09-28 UTC
 <!-- AUTO:RELEASE-SNAPSHOT:END -->

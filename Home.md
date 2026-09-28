@@ -37,7 +37,7 @@ The current release is **v0.9.5.12**. The Windows client is a 64-bit .NET 8 WPF 
 
 ## Important limits
 
-Dowe LanCaster does not bypass DRM, subscriptions, paywalls, protected playback, authentication requirements, or site access controls. Casting servers are unauthenticated LAN endpoints intended for a trusted private network. Do not expose ports 8765â€“8768 to the public internet.
+Dowe LanCaster does not bypass DRM, subscriptions, paywalls, protected playback, authentication requirements, or site access controls. Casting servers are unauthenticated LAN endpoints intended for a trusted private network. Do not expose ports 8765Ã¢â‚¬â€œ8768 to the public internet.
 
 ## Wiki contents
 
@@ -52,39 +52,11 @@ Dowe LanCaster does not bypass DRM, subscriptions, paywalls, protected playback,
 - [Building a Release](Building-a-Release)
 
 <!-- AUTO:RELEASE-SNAPSHOT:START -->
-> **Current release snapshot:** [GitHub release v0.9.5.71](https://github.com/mrjohndowe/Dowe_LanCaster/releases/tag/v0.9.5.71) · Windows app `0.9.5.71` · Roku receiver `0.9.53` · Updated 2026-09-25 UTC
+> **Current release snapshot:** Git tag `v0.9.5.72` Â· Windows app `0.9.5.72` Â· Roku receiver `0.9.53` Â· Updated 2026-09-28 UTC
 <!-- AUTO:RELEASE-SNAPSHOT:END -->
 
 <!-- AUTO:NEW-IN-RELEASE:START -->
-## New in v0.9.5.71
+## New in v0.9.5.72
 
-### Added
-
-- Added the Android companion application with secure one-time-code pairing,
-  automatic PC discovery, manual `IP:PORT` fallback, and the Dowe LanCaster
-  application icon and startup splash.
-- Added phone controls for Roku navigation, playback, volume, text entry,
-  Link Cast, Live Cast, and Folder Cast actions while keeping the selected PC
-  tab synchronized.
-- Added an interactive PowerShell menu for building, cleaning, installing,
-  wirelessly pairing, connecting, and tunneling the Android APK.
-
-### Changed
-
-- Redesigned the Android remote with the existing Dowe LanCaster PC color
-  palette, a sculpted chassis, rounded system controls, centered directional
-  pad, grouped media controls, inline volume entry, and keyboard text dock.
-- Redesigned both the embedded Windows remote and the resizable pop-out remote
-  with the Option A gradient chassis, centered brand badge, aligned circular
-  directional pad, grouped media and volume deck, and compact keyboard panel.
-- Kept the pop-out remote command available in the PC remote section while
-  removing it from the remote face itself.
-
-### Fixed
-
-- Kept Android pairing available when automatic discovery cannot find the PC.
-- Corrected companion pairing JSON handling and ensured successful pairing
-  advances from the pairing screen to the connected controls.
-- Fixed the pop-out remote command wiring and preserved the existing PC remote
-  handlers through the visual redesign.
+Release details are available in the GitHub release notes.
 <!-- AUTO:NEW-IN-RELEASE:END -->

@@ -4,17 +4,17 @@ Dowe LanCaster contains a .NET 8 Windows WPF controller/streaming application an
 
 ```text
 Source
-  â”œâ”€ local file â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”
-  â”œâ”€ folder item â”€ FFmpeg transcode â”€â”€â”€â”€â”€â”€â”¤
-  â”œâ”€ desktop/window + audio â”€ FFmpeg â”€â”€â”€â”€â”€â”¤
-  â””â”€ public URL â”€ yt-dlp â”€ FFmpeg â”€â”€â”€â”€â”€â”€â”€â”€â”¤
-                                             â–¼
+  Ã¢â€Å“Ã¢â€â‚¬ local file Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€Â
+  Ã¢â€Å“Ã¢â€â‚¬ folder item Ã¢â€â‚¬ FFmpeg transcode Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€Â¤
+  Ã¢â€Å“Ã¢â€â‚¬ desktop/window + audio Ã¢â€â‚¬ FFmpeg Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€Â¤
+  Ã¢â€â€Ã¢â€â‚¬ public URL Ã¢â€â‚¬ yt-dlp Ã¢â€â‚¬ FFmpeg Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€Â¤
+                                             Ã¢â€“Â¼
                                 Local HTTP/HLS endpoints
-                                   TCP 8765â€“8768
-                                             â”‚
-                         ECP launch on 8060   â”‚
-                                  â””â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”¤
-                                             â–¼
+                                   TCP 8765Ã¢â‚¬â€œ8768
+                                             Ã¢â€â€š
+                         ECP launch on 8060   Ã¢â€â€š
+                                  Ã¢â€â€Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€Â¤
+                                             Ã¢â€“Â¼
                                   Roku SceneGraph receiver
 ```
 
@@ -59,5 +59,5 @@ Persisted settings include the last Roku IP, preferred encoder, bitrate, frame r
 Transcoded workflows output H.264/AAC HLS. File Cast intentionally serves the original media. Local stream endpoints are unauthenticated and intended only for a trusted LAN. URL extraction does not circumvent access controls.
 
 <!-- AUTO:RELEASE-SNAPSHOT:START -->
-> **Current release snapshot:** [GitHub release v0.9.5.71](https://github.com/mrjohndowe/Dowe_LanCaster/releases/tag/v0.9.5.71) · Windows app `0.9.5.71` · Roku receiver `0.9.53` · Updated 2026-09-25 UTC
+> **Current release snapshot:** Git tag `v0.9.5.72` Â· Windows app `0.9.5.72` Â· Roku receiver `0.9.53` Â· Updated 2026-09-28 UTC
 <!-- AUTO:RELEASE-SNAPSHOT:END -->

@@ -29,7 +29,7 @@ Automatic discovery uses SSDP plus a local-network fallback scan. Manual connect
 
 The Windows client launches the developer receiver with media type and stream URL parameters. The receiver identifies HLS when needed and plays the supplied stream with a centered, scaled SceneGraph video component.
 
-The Roku must be able to connect back to the PC address advertised by Dowe LanCaster. A working Remote tab proves PC-to-Roku access on port 8060; it does not prove Roku-to-PC access to streaming ports 8765â€“8768.
+The Roku must be able to connect back to the PC address advertised by Dowe LanCaster. A working Remote tab proves PC-to-Roku access on port 8060; it does not prove Roku-to-PC access to streaming ports 8765Ã¢â‚¬â€œ8768.
 
 ## Address changes
 
@@ -38,5 +38,5 @@ Dowe LanCaster saves the last Roku IP address. If DHCP changes it, scan again or
 See [Network and Ports](Network-and-Ports) and [Troubleshooting](Troubleshooting).
 
 <!-- AUTO:RELEASE-SNAPSHOT:START -->
-> **Current release snapshot:** [GitHub release v0.9.5.71](https://github.com/mrjohndowe/Dowe_LanCaster/releases/tag/v0.9.5.71) · Windows app `0.9.5.71` · Roku receiver `0.9.53` · Updated 2026-09-25 UTC
+> **Current release snapshot:** Git tag `v0.9.5.72` Â· Windows app `0.9.5.72` Â· Roku receiver `0.9.53` Â· Updated 2026-09-28 UTC
 <!-- AUTO:RELEASE-SNAPSHOT:END -->
