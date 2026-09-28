@@ -63,5 +63,5 @@ Expected output:
 Next: [Roku Setup](Roku-Setup) and [Casting Guide](Casting-Guide).
 
 <!-- AUTO:RELEASE-SNAPSHOT:START -->
-> **Current release snapshot:** [GitHub release v0.9.5.75](https://github.com/mrjohndowe/Dowe_LanCaster/releases/tag/v0.9.5.75) · Windows app `0.9.5.75` · Roku receiver `0.9.53` · Updated 2026-09-28 UTC
+> **Current release snapshot:** [GitHub release v0.9.5.76](https://github.com/mrjohndowe/Dowe_LanCaster/releases/tag/v0.9.5.76) · Windows app `0.9.5.76` · Roku receiver `0.9.53` · Updated 2026-09-28 UTC
 <!-- AUTO:RELEASE-SNAPSHOT:END -->

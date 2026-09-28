@@ -1,14 +1,14 @@
 # Android Companion
 
 <!-- AUTO:RELEASE-SNAPSHOT:START -->
-> **Current release snapshot:** [GitHub release v0.9.5.75](https://github.com/mrjohndowe/Dowe_LanCaster/releases/tag/v0.9.5.75) · Windows app `0.9.5.75` · Roku receiver `0.9.53` · Updated 2026-09-28 UTC
+> **Current release snapshot:** [GitHub release v0.9.5.76](https://github.com/mrjohndowe/Dowe_LanCaster/releases/tag/v0.9.5.76) · Windows app `0.9.5.76` · Roku receiver `0.9.53` · Updated 2026-09-28 UTC
 <!-- AUTO:RELEASE-SNAPSHOT:END -->
 
 The Dowe LanCaster Android companion lets a phone control the Dowe LanCaster application running on a Windows PC. The PC remains the host for Roku discovery, media analysis, transcoding, casting, and diagnostics; the phone provides a synchronized mobile control surface.
 
 ## Requirements
 
-- Dowe LanCaster v0.9.5.75 or newer running on the Windows PC.
+- Dowe LanCaster v0.9.5.76 or newer running on the Windows PC.
 - The Android phone and PC connected to the same trusted Wi-Fi or LAN.
 - TCP port `8770` available for the companion service.
 - UDP port `8771` available for automatic PC discovery.
@@ -56,7 +56,8 @@ The Android project is located at `src\DoweLanCaster.Android`. Debug APKs are in
 
 The companion is intended for trusted local networks. Pairing requires a one-time code, and the protocol includes request-signing and replay-protection foundations. Do not expose the companion service directly to the public Internet or forward its ports through a router.
 
-## Changes in v0.9.5.75
+## Changes in v0.9.5.76
 
-- Added a Link Playlist section to the Android companion app with controls to
-  add a link, start the queue, and stop the queue on the paired PC.
+- Added the installable Android Companion APK to the published release assets,
+  so the Link Playlist companion section can be installed from the same
+  release as the Windows and Roku components.

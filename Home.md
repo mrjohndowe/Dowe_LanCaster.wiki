@@ -52,19 +52,15 @@ Dowe LanCaster does not bypass DRM, subscriptions, paywalls, protected playback,
 - [Building a Release](Building-a-Release)
 
 <!-- AUTO:RELEASE-SNAPSHOT:START -->
-> **Current release snapshot:** [GitHub release v0.9.5.75](https://github.com/mrjohndowe/Dowe_LanCaster/releases/tag/v0.9.5.75) · Windows app `0.9.5.75` · Roku receiver `0.9.53` · Updated 2026-09-28 UTC
+> **Current release snapshot:** [GitHub release v0.9.5.76](https://github.com/mrjohndowe/Dowe_LanCaster/releases/tag/v0.9.5.76) · Windows app `0.9.5.76` · Roku receiver `0.9.53` · Updated 2026-09-28 UTC
 <!-- AUTO:RELEASE-SNAPSHOT:END -->
 
 <!-- AUTO:NEW-IN-RELEASE:START -->
-## New in v0.9.5.75
+## New in v0.9.5.76
 
 ### Added
 
-- Added saved Link Playlist libraries. Save link queues as Dowe LanCaster
-  playlist files and reopen them later.
-- Added VLC playlist import for `.m3u`, `.m3u8`, and `.xspf` files. Public
-  HTTP/HTTPS entries and their available VLC titles are imported into Link
-  Playlist; local or unsupported entries are skipped safely.
-- Added a Link Playlist section to the Android companion app with controls to
-  add a link, start the queue, and stop the queue on the paired PC.
+- Added the installable Android Companion APK to the published release assets,
+  so the Link Playlist companion section can be installed from the same
+  release as the Windows and Roku components.
 <!-- AUTO:NEW-IN-RELEASE:END -->
