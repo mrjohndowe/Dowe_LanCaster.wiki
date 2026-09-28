@@ -52,22 +52,19 @@ Dowe LanCaster does not bypass DRM, subscriptions, paywalls, protected playback,
 - [Building a Release](Building-a-Release)
 
 <!-- AUTO:RELEASE-SNAPSHOT:START -->
-> **Current release snapshot:** [GitHub release v0.9.5.74](https://github.com/mrjohndowe/Dowe_LanCaster/releases/tag/v0.9.5.74) · Windows app `0.9.5.74` · Roku receiver `0.9.53` · Updated 2026-09-28 UTC
+> **Current release snapshot:** [GitHub release v0.9.5.75](https://github.com/mrjohndowe/Dowe_LanCaster/releases/tag/v0.9.5.75) · Windows app `0.9.5.75` · Roku receiver `0.9.53` · Updated 2026-09-28 UTC
 <!-- AUTO:RELEASE-SNAPSHOT:END -->
 
 <!-- AUTO:NEW-IN-RELEASE:START -->
-## New in v0.9.5.74
+## New in v0.9.5.75
 
 ### Added
 
-- Added the Windows **Link Playlist** tab. Queue public media links, reorder
-  them, and automatically stream each completed item to Roku through the same
-  extraction, HLS, encoder, audio, and AirPlay path as Link Cast.
-
-### Fixed
-
-- Made the local web Roku remote send Home, Back, Power, absolute volume, and
-  text commands to the selected Roku instead of leaving showcase buttons idle.
-- Connected the web remote's Voice Control and Private Listening buttons to
-  the Dowe LanCaster companion service on the PC.
+- Added saved Link Playlist libraries. Save link queues as Dowe LanCaster
+  playlist files and reopen them later.
+- Added VLC playlist import for `.m3u`, `.m3u8`, and `.xspf` files. Public
+  HTTP/HTTPS entries and their available VLC titles are imported into Link
+  Playlist; local or unsupported entries are skipped safely.
+- Added a Link Playlist section to the Android companion app with controls to
+  add a link, start the queue, and stop the queue on the paired PC.
 <!-- AUTO:NEW-IN-RELEASE:END -->
