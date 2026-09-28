@@ -52,11 +52,19 @@ Dowe LanCaster does not bypass DRM, subscriptions, paywalls, protected playback,
 - [Building a Release](Building-a-Release)
 
 <!-- AUTO:RELEASE-SNAPSHOT:START -->
-> **Current release snapshot:** Git tag `v0.9.5.72` Â· Windows app `0.9.5.72` Â· Roku receiver `0.9.53` Â· Updated 2026-09-28 UTC
+> **Current release snapshot:** [GitHub release v0.9.5.73](https://github.com/mrjohndowe/Dowe_LanCaster/releases/tag/v0.9.5.73) · Windows app `0.9.5.73` · Roku receiver `0.9.53` · Updated 2026-09-28 UTC
 <!-- AUTO:RELEASE-SNAPSHOT:END -->
 
 <!-- AUTO:NEW-IN-RELEASE:START -->
-## New in v0.9.5.72
+## New in v0.9.5.73
 
-Release details are available in the GitHub release notes.
+### Fixed
+
+- Kept the Safari AirPlay session connected while Folder Cast advances to the
+  next video. The existing player now receives the next HLS stream directly,
+  rather than reloading the handoff page and losing its selected Roku.
+- Reported the completion revision for the currently playing Folder Cast item,
+  allowing a full AirPlay playlist to continue advancing automatically.
+- Retried the FFmpeg download and added a fallback provider so a temporary
+  503 response does not immediately fail the Windows build-artifact workflow.
 <!-- AUTO:NEW-IN-RELEASE:END -->
