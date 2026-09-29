@@ -52,17 +52,23 @@ Dowe LanCaster does not bypass DRM, subscriptions, paywalls, protected playback,
 - [Building a Release](Building-a-Release)
 
 <!-- AUTO:RELEASE-SNAPSHOT:START -->
-> **Current release snapshot:** [GitHub release v0.9.5.77](https://github.com/mrjohndowe/Dowe_LanCaster/releases/tag/v0.9.5.77) · Windows app `0.9.5.77` · Roku receiver `0.9.53` · Updated 2026-09-29 UTC
+> **Current release snapshot:** [GitHub release v0.9.5.78](https://github.com/mrjohndowe/Dowe_LanCaster/releases/tag/v0.9.5.78) · Windows app `0.9.5.78` · Roku receiver `0.9.53` · Updated 2026-09-29 UTC
 <!-- AUTO:RELEASE-SNAPSHOT:END -->
 
 <!-- AUTO:NEW-IN-RELEASE:START -->
-## New in v0.9.5.77
+## New in v0.9.5.78
 
 ### Added
 
-- Added **Skip Current Video** to Link Playlist in the Windows app and Android
-  companion. Skipping stops only the active item and immediately proceeds to
-  the next queued link without ending the rest of the playlist.
-- Added a live Android companion playback readout with the current Link
-  Playlist title, source link, and elapsed playing time.
+- Link Playlist accepts new links while it is already streaming. New items are
+  picked up in their added order after the current item completes.
+- Added a shared AirPlay handoff service on port **8765**. Link Cast, Link
+  Playlist, TeraBox, Live Cast, Folder Cast, and File Cast now provide the
+  same AirPlay address while the service forwards the active tab's media.
+
+### Fixed
+
+- Kept a completed Link Playlist HLS stream available while Roku finishes its
+  final segments, preventing the tail end of a video from disappearing during
+  the transition to the next item.
 <!-- AUTO:NEW-IN-RELEASE:END -->
