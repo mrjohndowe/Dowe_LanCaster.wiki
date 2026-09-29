@@ -52,15 +52,17 @@ Dowe LanCaster does not bypass DRM, subscriptions, paywalls, protected playback,
 - [Building a Release](Building-a-Release)
 
 <!-- AUTO:RELEASE-SNAPSHOT:START -->
-> **Current release snapshot:** [GitHub release v0.9.5.76](https://github.com/mrjohndowe/Dowe_LanCaster/releases/tag/v0.9.5.76) · Windows app `0.9.5.76` · Roku receiver `0.9.53` · Updated 2026-09-28 UTC
+> **Current release snapshot:** [GitHub release v0.9.5.77](https://github.com/mrjohndowe/Dowe_LanCaster/releases/tag/v0.9.5.77) · Windows app `0.9.5.77` · Roku receiver `0.9.53` · Updated 2026-09-29 UTC
 <!-- AUTO:RELEASE-SNAPSHOT:END -->
 
 <!-- AUTO:NEW-IN-RELEASE:START -->
-## New in v0.9.5.76
+## New in v0.9.5.77
 
 ### Added
 
-- Added the installable Android Companion APK to the published release assets,
-  so the Link Playlist companion section can be installed from the same
-  release as the Windows and Roku components.
+- Added **Skip Current Video** to Link Playlist in the Windows app and Android
+  companion. Skipping stops only the active item and immediately proceeds to
+  the next queued link without ending the rest of the playlist.
+- Added a live Android companion playback readout with the current Link
+  Playlist title, source link, and elapsed playing time.
 <!-- AUTO:NEW-IN-RELEASE:END -->
