@@ -1,14 +1,14 @@
 # Android Companion
 
 <!-- AUTO:RELEASE-SNAPSHOT:START -->
-> **Current release snapshot:** [GitHub release v0.9.5.78](https://github.com/mrjohndowe/Dowe_LanCaster/releases/tag/v0.9.5.78) · Windows app `0.9.5.78` · Roku receiver `0.9.53` · Updated 2026-09-29 UTC
+> **Current release snapshot:** [GitHub release v0.9.5.79](https://github.com/mrjohndowe/Dowe_LanCaster/releases/tag/v0.9.5.79) · Windows app `0.9.5.79` · Roku receiver `0.9.53` · Updated 2026-09-29 UTC
 <!-- AUTO:RELEASE-SNAPSHOT:END -->
 
 The Dowe LanCaster Android companion lets a phone control the Dowe LanCaster application running on a Windows PC. The PC remains the host for Roku discovery, media analysis, transcoding, casting, and diagnostics; the phone provides a synchronized mobile control surface.
 
 ## Requirements
 
-- Dowe LanCaster v0.9.5.78 or newer running on the Windows PC.
+- Dowe LanCaster v0.9.5.79 or newer running on the Windows PC.
 - The Android phone and PC connected to the same trusted Wi-Fi or LAN.
 - TCP port `8770` available for the companion service.
 - UDP port `8771` available for automatic PC discovery.
@@ -56,6 +56,7 @@ The Android project is located at `src\DoweLanCaster.Android`. Debug APKs are in
 
 The companion is intended for trusted local networks. Pairing requires a one-time code, and the protocol includes request-signing and replay-protection foundations. Do not expose the companion service directly to the public Internet or forward its ports through a router.
 
-## Changes in v0.9.5.78
+## Changes in v0.9.5.79
 
-- Android companion documentation is current for this release.
+- Repaired the shared AirPlay service so port **8765** starts before other PC
+  startup work and is retried whenever a cast prepares an AirPlay page.

@@ -52,23 +52,17 @@ Dowe LanCaster does not bypass DRM, subscriptions, paywalls, protected playback,
 - [Building a Release](Building-a-Release)
 
 <!-- AUTO:RELEASE-SNAPSHOT:START -->
-> **Current release snapshot:** [GitHub release v0.9.5.78](https://github.com/mrjohndowe/Dowe_LanCaster/releases/tag/v0.9.5.78) · Windows app `0.9.5.78` · Roku receiver `0.9.53` · Updated 2026-09-29 UTC
+> **Current release snapshot:** [GitHub release v0.9.5.79](https://github.com/mrjohndowe/Dowe_LanCaster/releases/tag/v0.9.5.79) · Windows app `0.9.5.79` · Roku receiver `0.9.53` · Updated 2026-09-29 UTC
 <!-- AUTO:RELEASE-SNAPSHOT:END -->
 
 <!-- AUTO:NEW-IN-RELEASE:START -->
-## New in v0.9.5.78
-
-### Added
-
-- Link Playlist accepts new links while it is already streaming. New items are
-  picked up in their added order after the current item completes.
-- Added a shared AirPlay handoff service on port **8765**. Link Cast, Link
-  Playlist, TeraBox, Live Cast, Folder Cast, and File Cast now provide the
-  same AirPlay address while the service forwards the active tab's media.
+## New in v0.9.5.79
 
 ### Fixed
 
-- Kept a completed Link Playlist HLS stream available while Roku finishes its
-  final segments, preventing the tail end of a video from disappearing during
-  the transition to the next item.
+- Repaired the shared AirPlay service so port **8765** starts before other PC
+  startup work and is retried whenever a cast prepares an AirPlay page.
+- Corrected HLS segment routing through the shared AirPlay address. Folder,
+  Link, and Live HLS streams now keep their `/live/` path when Safari loads
+  the playlist and its video segments through port 8765.
 <!-- AUTO:NEW-IN-RELEASE:END -->
