@@ -52,15 +52,16 @@ Dowe LanCaster does not bypass DRM, subscriptions, paywalls, protected playback,
 - [Building a Release](Building-a-Release)
 
 <!-- AUTO:RELEASE-SNAPSHOT:START -->
-> **Current release snapshot:** [GitHub release v0.9.5.80](https://github.com/mrjohndowe/Dowe_LanCaster/releases/tag/v0.9.5.80) · Windows app `0.9.5.80` · Roku receiver `0.9.53` · Updated 2026-10-02 UTC
+> **Current release snapshot:** [GitHub release v0.9.5.81](https://github.com/mrjohndowe/Dowe_LanCaster/releases/tag/v0.9.5.81) · Windows app `0.9.5.81` · Roku receiver `0.9.53` · Updated 2026-10-02 UTC
 <!-- AUTO:RELEASE-SNAPSHOT:END -->
 
 <!-- AUTO:NEW-IN-RELEASE:START -->
-## New in v0.9.5.80
+## New in v0.9.5.81
 
 ### Fixed
 
-- Removed the default approximately 100-second HTTP timeout from the shared
-  AirPlay relay. Long-running AirPlay playback now remains connected for the
-  full video instead of stopping while the PC stream continues.
+- Kept the existing Apple AirPlay session connected when Link Playlist moves
+  from one video to the next. The shared port 8765 handoff now receives the
+  playlist control revision and replaces only the video source instead of
+  leaving AirPlay attached to the completed item.
 <!-- AUTO:NEW-IN-RELEASE:END -->

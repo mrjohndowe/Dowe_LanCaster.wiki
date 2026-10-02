@@ -12,7 +12,7 @@
 - [Building a Release](Building-a-Release)
 
 <!-- AUTO:LATEST-RELEASE:START -->
-- [Latest Release (v0.9.5.80)](Release-v0.9.5.80)
+- [Latest Release (v0.9.5.81)](Release-v0.9.5.81)
 <!-- AUTO:LATEST-RELEASE:END -->
 
 <!-- AUTO:ANDROID-COMPANION:START -->
