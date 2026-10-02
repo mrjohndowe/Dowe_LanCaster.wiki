@@ -65,5 +65,5 @@ The v0.8.0 checkpoint records tag `v0.8.0` and includes `DoweLanCaster-v0.8.0.bu
 - Publish GitHub Release assets as a separate maintainer action.
 
 <!-- AUTO:RELEASE-SNAPSHOT:START -->
-> **Current release snapshot:** [GitHub release v0.9.5.79](https://github.com/mrjohndowe/Dowe_LanCaster/releases/tag/v0.9.5.79) · Windows app `0.9.5.79` · Roku receiver `0.9.53` · Updated 2026-09-29 UTC
+> **Current release snapshot:** [GitHub release v0.9.5.80](https://github.com/mrjohndowe/Dowe_LanCaster/releases/tag/v0.9.5.80) · Windows app `0.9.5.80` · Roku receiver `0.9.53` · Updated 2026-10-02 UTC
 <!-- AUTO:RELEASE-SNAPSHOT:END -->
