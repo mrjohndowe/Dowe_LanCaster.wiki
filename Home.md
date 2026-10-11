@@ -52,16 +52,18 @@ Dowe LanCaster does not bypass DRM, subscriptions, paywalls, protected playback,
 - [Building a Release](Building-a-Release)
 
 <!-- AUTO:RELEASE-SNAPSHOT:START -->
-> **Current release snapshot:** [GitHub release v0.9.5.81](https://github.com/mrjohndowe/Dowe_LanCaster/releases/tag/v0.9.5.81) · Windows app `0.9.5.81` · Roku receiver `0.9.53` · Updated 2026-10-02 UTC
+> **Current release snapshot:** [GitHub release v0.9.5.83](https://github.com/mrjohndowe/Dowe_LanCaster/releases/tag/v0.9.5.83) · Windows app `0.9.5.83` · Roku receiver `0.9.53` · Updated 2026-10-11 UTC
 <!-- AUTO:RELEASE-SNAPSHOT:END -->
 
 <!-- AUTO:NEW-IN-RELEASE:START -->
-## New in v0.9.5.81
+## New in v0.9.5.83
+
+### Added
+
+- Added VLC IPTV mode with M3U/M3U8 import, channel browsing, filtering, VLC
+  playback, and Roku casting.
 
 ### Fixed
 
-- Kept the existing Apple AirPlay session connected when Link Playlist moves
-  from one video to the next. The shared port 8765 handoff now receives the
-  playlist control revision and replaces only the video source instead of
-  leaving AirPlay attached to the completed item.
+- Corrected IPTV cast media metadata so the Windows release build compiles.
 <!-- AUTO:NEW-IN-RELEASE:END -->
