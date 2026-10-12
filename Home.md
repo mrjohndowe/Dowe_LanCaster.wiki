@@ -52,18 +52,15 @@ Dowe LanCaster does not bypass DRM, subscriptions, paywalls, protected playback,
 - [Building a Release](Building-a-Release)
 
 <!-- AUTO:RELEASE-SNAPSHOT:START -->
-> **Current release snapshot:** [GitHub release v0.9.5.83](https://github.com/mrjohndowe/Dowe_LanCaster/releases/tag/v0.9.5.83) · Windows app `0.9.5.83` · Roku receiver `0.9.53` · Updated 2026-10-11 UTC
+> **Current release snapshot:** [GitHub release v0.9.5.84](https://github.com/mrjohndowe/Dowe_LanCaster/releases/tag/v0.9.5.84) · Windows app `0.9.5.84` · Roku receiver `0.9.53` · Updated 2026-10-12 UTC
 <!-- AUTO:RELEASE-SNAPSHOT:END -->
 
 <!-- AUTO:NEW-IN-RELEASE:START -->
-## New in v0.9.5.83
+## New in v0.9.5.84
 
-### Added
+### Changed
 
-- Added VLC IPTV mode with M3U/M3U8 import, channel browsing, filtering, VLC
-  playback, and Roku casting.
-
-### Fixed
-
-- Corrected IPTV cast media metadata so the Windows release build compiles.
+- The Android Companion remembers the paired PC, so the one-time connection
+  code is only needed for the initial pairing. Added an option to change PCs
+  and pair again.
 <!-- AUTO:NEW-IN-RELEASE:END -->
