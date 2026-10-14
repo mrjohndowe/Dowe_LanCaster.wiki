@@ -52,15 +52,15 @@ Dowe LanCaster does not bypass DRM, subscriptions, paywalls, protected playback,
 - [Building a Release](Building-a-Release)
 
 <!-- AUTO:RELEASE-SNAPSHOT:START -->
-> **Current release snapshot:** [GitHub release v0.9.5.84](https://github.com/mrjohndowe/Dowe_LanCaster/releases/tag/v0.9.5.84) · Windows app `0.9.5.84` · Roku receiver `0.9.53` · Updated 2026-10-12 UTC
+> **Current release snapshot:** [GitHub release v0.9.5.85](https://github.com/mrjohndowe/Dowe_LanCaster/releases/tag/v0.9.5.85) · Windows app `0.9.5.85` · Roku receiver `0.9.53` · Updated 2026-10-14 UTC
 <!-- AUTO:RELEASE-SNAPSHOT:END -->
 
 <!-- AUTO:NEW-IN-RELEASE:START -->
-## New in v0.9.5.84
+## New in v0.9.5.85
 
-### Changed
+### Added
 
-- The Android Companion remembers the paired PC, so the one-time connection
-  code is only needed for the initial pairing. Added an option to change PCs
-  and pair again.
+- Added an on-demand live view of the Dowe LanCaster window to the Android
+  Companion. The view refreshes while open and pauses when the phone app is
+  backgrounded.
 <!-- AUTO:NEW-IN-RELEASE:END -->
