@@ -52,15 +52,14 @@ Dowe LanCaster does not bypass DRM, subscriptions, paywalls, protected playback,
 - [Building a Release](Building-a-Release)
 
 <!-- AUTO:RELEASE-SNAPSHOT:START -->
-> **Current release snapshot:** [GitHub release v0.9.5.85](https://github.com/mrjohndowe/Dowe_LanCaster/releases/tag/v0.9.5.85) · Windows app `0.9.5.85` · Roku receiver `0.9.53` · Updated 2026-10-14 UTC
+> **Current release snapshot:** [GitHub release v0.9.5.88](https://github.com/mrjohndowe/Dowe_LanCaster/releases/tag/v0.9.5.88) · Windows app `0.9.5.88` · Roku receiver `0.9.53` · Updated 2026-10-18 UTC
 <!-- AUTO:RELEASE-SNAPSHOT:END -->
 
 <!-- AUTO:NEW-IN-RELEASE:START -->
-## New in v0.9.5.85
+## New in v0.9.5.88
 
-### Added
+### Fixed
 
-- Added an on-demand live view of the Dowe LanCaster window to the Android
-  Companion. The view refreshes while open and pauses when the phone app is
-  backgrounded.
+- Qualify WPF controls in the Roku password prompt so the Windows release
+  compiles with both WPF and Windows Forms enabled.
 <!-- AUTO:NEW-IN-RELEASE:END -->
