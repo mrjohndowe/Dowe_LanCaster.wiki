@@ -52,15 +52,14 @@ Dowe LanCaster does not bypass DRM, subscriptions, paywalls, protected playback,
 - [Building a Release](Building-a-Release)
 
 <!-- AUTO:RELEASE-SNAPSHOT:START -->
-> **Current release snapshot:** [GitHub release v0.9.5.89](https://github.com/mrjohndowe/Dowe_LanCaster/releases/tag/v0.9.5.89) · Windows app `0.9.5.89` · Roku receiver `0.9.53` · Updated 2026-10-18 UTC
+> **Current release snapshot:** [GitHub release v0.9.5.90](https://github.com/mrjohndowe/Dowe_LanCaster/releases/tag/v0.9.5.90) · Windows app `0.9.5.90` · Roku receiver `0.9.53` · Updated 2026-10-18 UTC
 <!-- AUTO:RELEASE-SNAPSHOT:END -->
 
 <!-- AUTO:NEW-IN-RELEASE:START -->
-## New in v0.9.5.89
+## New in v0.9.5.90
 
-### Fixed
+### Changed
 
-- Keep Link Playlist HLS files available until Roku or AirPlay reports that the
-  current item finished, instead of deleting them after a short timeout.
-- Skip an item that fails to extract or encode and continue with later links.
+- Show a compact live view of the selected PC screen inside each companion tab,
+  replacing the separate live preview screen.
 <!-- AUTO:NEW-IN-RELEASE:END -->
