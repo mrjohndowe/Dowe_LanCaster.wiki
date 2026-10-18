@@ -52,14 +52,15 @@ Dowe LanCaster does not bypass DRM, subscriptions, paywalls, protected playback,
 - [Building a Release](Building-a-Release)
 
 <!-- AUTO:RELEASE-SNAPSHOT:START -->
-> **Current release snapshot:** [GitHub release v0.9.5.88](https://github.com/mrjohndowe/Dowe_LanCaster/releases/tag/v0.9.5.88) · Windows app `0.9.5.88` · Roku receiver `0.9.53` · Updated 2026-10-18 UTC
+> **Current release snapshot:** [GitHub release v0.9.5.89](https://github.com/mrjohndowe/Dowe_LanCaster/releases/tag/v0.9.5.89) · Windows app `0.9.5.89` · Roku receiver `0.9.53` · Updated 2026-10-18 UTC
 <!-- AUTO:RELEASE-SNAPSHOT:END -->
 
 <!-- AUTO:NEW-IN-RELEASE:START -->
-## New in v0.9.5.88
+## New in v0.9.5.89
 
 ### Fixed
 
-- Qualify WPF controls in the Roku password prompt so the Windows release
-  compiles with both WPF and Windows Forms enabled.
+- Keep Link Playlist HLS files available until Roku or AirPlay reports that the
+  current item finished, instead of deleting them after a short timeout.
+- Skip an item that fails to extract or encode and continue with later links.
 <!-- AUTO:NEW-IN-RELEASE:END -->
